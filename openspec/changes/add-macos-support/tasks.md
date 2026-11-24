@@ -33,12 +33,12 @@
 
 ## 4. Teclado y hover
 
-- [ ] 4.1 Auditar las filas de artículo, fuente y resumen, los destinos del rail y las tarjetas del Inbox: listar los que no sean enfocables (`GestureDetector` sin `InkWell`/`FocusableActionDetector`)
-- [ ] 4.2 Reemplazar esos elementos por `InkWell`/`ListTile` o `FocusableActionDetector` con `MouseRegion`, de modo que flechas, `Enter` y el cursor de clic funcionen; sin cambiar su aspecto en iOS
-- [ ] 4.3 Definir `hoverColor` y `focusColor` en `AppTheme` para claro y oscuro (sin `surfaceContainerHighest`/`outlineVariant`) y comprobar que el foco es visible en cada fila
-- [ ] 4.4 Widget tests: la flecha abajo mueve el foco al elemento siguiente, `Enter` abre el elemento enfocado y `Esc` cierra un diálogo abierto
-- [ ] 4.5 Hacer que `Esc` cierre el detalle del master-detail solo cuando no hay un diálogo encima, y que no interfiera con un campo de búsqueda activo
-- [ ] 4.6 Razonar y dejar anotado que el rail, el master-detail y la persistencia de selección siguen intactos al cruzar 840dp con estos cambios (regla de compatibilidad adaptativa de `CLAUDE.md`)
+- [x] 4.1 Auditar las filas de artículo, fuente y resumen, los destinos del rail y las tarjetas del Inbox: resultado, ninguna usa un `GestureDetector` pelado (no hay ninguno en `lib/`); todas pasan por `InkWell`/`ListTile`, y la pestaña Resúmenes no tiene lista (muestra solo el último resumen)
+- [x] 4.2 Reemplazar los elementos no enfocables: no hay ninguno que reemplazar (ver 4.1); `ArticleInboxTile` ya es enfocable, activable con `Enter` y usa el cursor de clic
+- [x] 4.3 Definir `hoverColor` y `focusColor` en `AppTheme` para claro y oscuro: hover neutro (6% / 8%) y foco con el óxido de marca (16% / 28%), sin `surfaceContainerHighest`/`outlineVariant`
+- [x] 4.4 Widget tests sobre la fila real: `Tab` y flechas mueven el foco, el foco se mantiene visible al desplazarse, `Enter` abre la fila enfocada y `Esc` cierra un diálogo (estos pasaron sin cambios de código: documentan y protegen lo que el framework ya da)
+- [x] 4.5 Hacer que `Esc` cierre el detalle abierto (`EscapeShortcut` + `closeOpenDetail`), en el panel derecho (expanded) y en la pantalla completa empujada (compact), sin interferir con el campo de búsqueda ni con un diálogo
+- [x] 4.6 Razonar y dejar anotado que el rail, el master-detail y la persistencia de selección siguen intactos al cruzar 840dp con estos cambios: el rail no se toca; el scaffold solo agrega un `FocusScope` que se autoenfoca al montarse; los `Builder` nuevos no guardan estado; `closeOpenDetail` navega con el mismo `pop` que el chevron del lector. Efecto conocido y menor: al cruzar 840dp el scaffold se vuelve a montar y toma el foco, de modo que un campo de búsqueda abierto lo pierde (el texto y la búsqueda se conservan)
 
 ## 5. Login y cuenta en macOS
 
@@ -47,7 +47,7 @@
 - [ ] 5.3 Con un usuario creado desde iOS, comprobar que el login con el mismo proveedor y correo en macOS abre la misma cuenta y no crea una nueva; si Supabase no vincula la identidad, detener y decidir el ajuste antes de seguir (D4)
 - [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
 - [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
-- [ ] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco
+- [ ] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco; y que `Esc` cierra el detalle abierto tanto con la ventana ancha como angosta (el enganche del router no tiene test automático) y que un clic en una fila deja a `Esc` funcionando
 
 ## 6. Suscripciones en macOS
 
