@@ -20,16 +20,16 @@
 
 ## 3. Barra de menús, atajos y comandos
 
-- [ ] 3.1 Agregar las claves de los menús (Acerca de, Ajustes, Edición y sus ítems, Ver, Sincronizar, Buscar, Ventana, Ayuda) a `app_en.arb`, `app_es.arb` (tuteo, sin voseo) y `app_fr.arb`, y correr `flutter gen-l10n`
-- [ ] 3.2 Agregar `goToSettings` a `AppNavigator` y a su implementación con `go_router`
-- [ ] 3.3 Extraer `_onRefresh` de `inbox_screen.dart` a una función pública del feature inbox (`refreshInbox(context)`) con los mismos SnackBars, y hacer que el `RefreshIndicator` la use; los tests existentes del Inbox siguen en verde
-- [ ] 3.4 Test (rojo) de `DesktopCommands`: emite cada `DesktopCommand` (`sync`, `search`, `settings`) a todos los suscriptores y deja de emitir tras cancelar
-- [ ] 3.5 Implementar `DesktopCommands` en `lib/presentation/app/`, crearlo en `main.dart` y pasarlo a `App` por constructor
-- [ ] 3.6 Widget test (rojo) de `AdaptiveShell`: `search` abre la búsqueda con foco en Inbox, Favoritos, Leídos y Fuentes, y no hace nada en Resúmenes; `sync` dispara la sincronización del Inbox; `settings` navega a Ajustes
-- [ ] 3.7 Suscribir `AdaptiveShell` a `DesktopCommands` (cancelar en `dispose`) reutilizando `_toggleSearch`, `refreshInbox` y `AppNavigator.goToSettings`
-- [ ] 3.8 Widget test (rojo) de la barra de menús: sin sesión los ítems propios están deshabilitados y con sesión emiten el comando; en plataformas distintas de macOS no se monta
-- [ ] 3.9 Implementar la barra de menús con `PlatformMenuBar` en el `builder` de `MaterialApp.router`, solo en macOS: menús Reevo, Edición (con los `Intent` de texto), Ver, Ventana y Ayuda, con `⌘R`, `⌘F` y `⌘,` (D7)
-- [ ] 3.10 Comprobar que `⌘C`, `⌘V`, `⌘X`, `⌘A` y `⌘Z` funcionan en un `TextField` y en texto seleccionable del lector
+- [x] 3.1 Agregar las claves de los menús (Acerca de, Ajustes, Edición y sus ítems, Ver, Sincronizar, Buscar, Ventana, Ayuda) a `app_en.arb`, `app_es.arb` (tuteo, sin voseo) y `app_fr.arb`, y correr `flutter gen-l10n`
+- [x] 3.2 Agregar `goToSettings` a `AppNavigator` y a su implementación con `go_router`
+- [x] 3.3 Extraer `_onRefresh` de `inbox_screen.dart` a una función pública del feature inbox (`refreshInbox(context)`) con los mismos SnackBars, y hacer que el `RefreshIndicator` la use; los tests existentes del Inbox siguen en verde
+- [x] 3.4 Test (rojo) de `DesktopCommands`: emite cada `DesktopCommand` (`sync`, `search`, `settings`) a todos los suscriptores y deja de emitir tras cancelar
+- [x] 3.5 Implementar `DesktopCommands` en `lib/presentation/app/`, crearlo en `main.dart` y pasarlo a `App` por constructor
+- [x] 3.6 Widget test (rojo) de `AdaptiveShell`: `search` abre la búsqueda con foco en Inbox, Favoritos, Leídos y Fuentes, y no hace nada en Resúmenes; `sync` dispara la sincronización del Inbox; `settings` navega a Ajustes
+- [x] 3.7 Suscribir `AdaptiveShell` a `DesktopCommands` (cancelar en `dispose`) reutilizando `_toggleSearch`, `refreshInbox` y `AppNavigator.goToSettings`
+- [x] 3.8 Widget test (rojo) de la barra de menús: sin sesión los ítems propios están deshabilitados y con sesión emiten el comando; en plataformas distintas de macOS no se monta
+- [x] 3.9 Implementar la barra de menús con `PlatformMenuBar` en el `builder` de `MaterialApp.router`, solo en macOS: menús Reevo, Edición (con los `Intent` de texto), Ver, Ventana y Ayuda, con `⌘R`, `⌘F` y `⌘,` (D7)
+- [x] 3.10 Comprobar con un test que `⌘A` sigue funcionando en un `TextField` con la barra de menús montada (la verificación de `⌘C`/`⌘V`/`⌘X`/`⌘Z` en el texto del lector y en el artículo web es manual: ver 5.6)
 
 ## 4. Teclado y hover
 
@@ -47,6 +47,7 @@
 - [ ] 5.3 Con un usuario creado desde iOS, comprobar que el login con el mismo proveedor y correo en macOS abre la misma cuenta y no crea una nueva; si Supabase no vincula la identidad, detener y decidir el ajuste antes de seguir (D4)
 - [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
 - [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
+- [ ] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco
 
 ## 6. Suscripciones en macOS
 

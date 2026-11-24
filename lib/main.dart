@@ -94,6 +94,8 @@ void main() async {
         archiveCubit: getIt(),
         sourcesCubit: getIt(),
         summariesCubit: getIt(),
+        desktopCommands: getIt(),
+        externalLinkLauncher: getIt(),
       ));
       // Recién acá, con el primer frame ya encolado, se libera la splash
       // nativa -- `addPostFrameCallback` garantiza que ese frame ya se

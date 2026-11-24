@@ -77,6 +77,10 @@ class AppConfig {
   static const String termsUrl = 'https://getreevo.co/terms';
   static const String privacyUrl = 'https://getreevo.co/privacy';
 
+  /// Página pública de soporte (capability `web-support-page`); la usa el menú
+  /// Ayuda de la app de macOS.
+  static const String supportUrl = 'https://getreevo.co/support';
+
   /// Página de Apple donde el usuario gestiona o cancela sus suscripciones.
   static const String manageSubscriptionsUrl =
       'https://apps.apple.com/account/subscriptions';

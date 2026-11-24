@@ -1185,6 +1185,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleting your account doesn\'t cancel your Apple subscription. Cancel it in your Apple ID settings so you aren\'t charged again.'**
   String get accountDeleteSubscriptionNotice;
+
+  /// No description provided for @desktopMenuSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings…'**
+  String get desktopMenuSettings;
+
+  /// No description provided for @desktopMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get desktopMenuEdit;
+
+  /// No description provided for @desktopMenuUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get desktopMenuUndo;
+
+  /// No description provided for @desktopMenuRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get desktopMenuRedo;
+
+  /// No description provided for @desktopMenuCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut'**
+  String get desktopMenuCut;
+
+  /// No description provided for @desktopMenuCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get desktopMenuCopy;
+
+  /// No description provided for @desktopMenuPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get desktopMenuPaste;
+
+  /// No description provided for @desktopMenuSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get desktopMenuSelectAll;
+
+  /// No description provided for @desktopMenuView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get desktopMenuView;
+
+  /// No description provided for @desktopMenuSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get desktopMenuSync;
+
+  /// No description provided for @desktopMenuSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get desktopMenuSearch;
+
+  /// No description provided for @desktopMenuWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get desktopMenuWindow;
+
+  /// No description provided for @desktopMenuHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get desktopMenuHelp;
+
+  /// No description provided for @desktopMenuSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Reevo Support'**
+  String get desktopMenuSupport;
 }
 
 class _AppLocalizationsDelegate
