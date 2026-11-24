@@ -1,13 +1,14 @@
 ## 1. Plataforma macOS y configuración nativa
 
-- [ ] 1.1 Crear la carpeta `macos/` con `flutter create --platforms=macos .` y revisar `git status` para confirmar que no toca `ios/`, `android/` ni `lib/`
-- [ ] 1.2 Fijar `MACOSX_DEPLOYMENT_TARGET = 10.15` en `macos/Podfile` y en `macos/Runner.xcodeproj`; correr `pod install` y, si `purchases_flutter` (`PurchasesHybridCommon 19.17.0`) exige más, subirlo al mínimo requerido y anotarlo en `design.md` (D2)
-- [ ] 1.3 Fijar el bundle ID `com.artlab.reevo` y el equipo de desarrollo en el proyecto de macOS, y la misma versión y build number que `pubspec.yaml`
-- [ ] 1.4 Declarar en `DebugProfile.entitlements` y `Release.entitlements`: `app-sandbox`, `network.client`, `files.user-selected.read-write`, `com.apple.developer.applesignin` y `keychain-access-groups` con `$(AppIdentifierPrefix)com.artlab.reevo` (más lo de depuración de la plantilla solo en `DebugProfile`)
-- [ ] 1.5 Completar `macos/Runner/Info.plist`: `CFBundleDisplayName` Reevo, `CFBundleLocalizations` (`en`, `es`, `fr`), `LSApplicationCategoryType` `public.app-category.news`, `ITSAppUsesNonExemptEncryption` en `false`, `GIDClientID` y el esquema URL invertido de Google (los mismos valores que `ios/Runner/Info.plist`)
-- [ ] 1.6 En `MainFlutterWindow.swift`: `minSize` 480×640 y tamaño inicial 1120×760 centrado cuando no hay frame previo
-- [ ] 1.7 Generar el `AppIcon.appiconset` de macOS (16 a 1024) desde el maestro óxido `#C1401F`, ya redondeado y con margen según la plantilla de Apple (D13)
-- [ ] 1.8 Confirmar que `flutter build macos --debug` compila y que `flutter analyze` queda sin warnings
+- [x] 1.1 Crear la carpeta `macos/` con `flutter create --platforms=macos .` y revisar `git status` para confirmar que no toca `ios/`, `android/` ni `lib/`
+- [x] 1.2 Fijar `MACOSX_DEPLOYMENT_TARGET = 10.15` en `macos/Podfile` y en `macos/Runner.xcodeproj`; correr `pod install` y, si `purchases_flutter` (`PurchasesHybridCommon 19.17.0`) exige más, subirlo al mínimo requerido y anotarlo en `design.md` (D2)
+- [x] 1.3 Fijar el bundle ID `com.artlab.reevo` y el equipo de desarrollo en el proyecto de macOS, y la misma versión y build number que `pubspec.yaml`
+- [x] 1.4 Declarar en `DebugProfile.entitlements` y `Release.entitlements`: `app-sandbox`, `network.client`, `files.user-selected.read-write`, `com.apple.developer.applesignin` y `keychain-access-groups` con `$(AppIdentifierPrefix)com.artlab.reevo` (más lo de depuración de la plantilla solo en `DebugProfile`)
+- [x] 1.5 Completar `macos/Runner/Info.plist`: `CFBundleDisplayName` Reevo, `CFBundleLocalizations` (`en`, `es`, `fr`), `LSApplicationCategoryType` `public.app-category.news`, `ITSAppUsesNonExemptEncryption` en `false`, `GIDClientID` y el esquema URL invertido de Google (los mismos valores que `ios/Runner/Info.plist`)
+- [x] 1.6 En `MainFlutterWindow.swift`: `minSize` 480×640 y tamaño inicial 1120×760 centrado cuando no hay frame previo
+- [x] 1.7 Generar el `AppIcon.appiconset` de macOS (16 a 1024) desde el maestro óxido `#C1401F`, ya redondeado y con margen según la plantilla de Apple (D13)
+- [x] 1.8 Confirmar que la app compila para macOS (con `xcodebuild` sin firma: `flutter build macos --debug` firmado exige el perfil de 1.9) y que `flutter analyze` queda sin warnings
+- [ ] 1.9 Pedir al usuario que autorice y genere el perfil de desarrollo de macOS (Xcode con `-allowProvisioningUpdates` registra esta Mac y crea el perfil con Sign in with Apple y llavero en su cuenta de desarrollador); sin él no se puede ejecutar la app firmada en local ni probar el login
 
 ## 2. Una sola condición de plataforma y telemetría
 

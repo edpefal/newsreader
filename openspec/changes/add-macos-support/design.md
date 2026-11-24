@@ -36,7 +36,7 @@ macOS se agrega como plataforma de la app existente en App Store Connect con el 
 
 ### D2. Mínimo de macOS: 10.15, subible solo si un plugin lo exige
 
-Se fija `MACOSX_DEPLOYMENT_TARGET = 10.15` en el `Podfile` y en el proyecto Xcode: es el mayor mínimo que declaran los plugins verificados (PostHog y Google Sign-In). `purchases_flutter` no lo declara, así que la primera tarea de implementación corre `pod install`; si CocoaPods rechaza el pod, se sube al valor que pida `PurchasesHybridCommon 19.17.0` y se documenta aquí. No se fija un mínimo más alto "por si acaso": cada versión que se excluye son usuarios que no pueden instalar.
+Se fija `MACOSX_DEPLOYMENT_TARGET = 10.15` en el `Podfile` y en el proyecto Xcode: es el mayor mínimo que declaran los plugins verificados (PostHog y Google Sign-In). `purchases_flutter` no lo declara; se verificó con `pod install` (purchases_flutter 10.19.3, `PurchasesHybridCommon 19.17.3`) y los 18 pods se resuelven con 10.15, así que el mínimo no sube. No se fija un mínimo más alto "por si acaso": cada versión que se excluye son usuarios que no pueden instalar.
 
 ### D3. Sandbox y entitlements
 
