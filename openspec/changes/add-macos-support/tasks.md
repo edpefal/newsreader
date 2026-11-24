@@ -12,11 +12,11 @@
 
 ## 2. Una sola condición de plataforma y telemetría
 
-- [ ] 2.1 Test (rojo) de `AppConfig`: con `debugDefaultTargetPlatformOverride` en iOS y macOS `platformName` es `ios`/`macos` y `revenueCatApiKey` devuelve la llave; en Android `platformName` es `android` y la llave es `null`
-- [ ] 2.2 Reemplazar `Platform.isIOS` en `lib/core/config/app_config.dart` por `platformName` y `revenueCatApiKey` basados en `defaultTargetPlatform`, y quitar `dart:io` si ya no se usa (D5)
-- [ ] 2.3 Test (rojo) de `DefaultTelemetryClient`: `initPostHog` registra la super property `platform` con `AppConfig.platformName`, sin incluir correo ni otro dato personal
-- [ ] 2.4 Registrar `platform` junto a `environment` en `DefaultTelemetryClient.initPostHog` (D9)
-- [ ] 2.5 Actualizar el comentario de `RevenueCatSubscriptionStatusProvider` y de `AppConfig` que hoy dicen que solo Android carece de compras
+- [x] 2.1 Test (rojo) de `AppConfig`: con `debugDefaultTargetPlatformOverride` en iOS y macOS `platformName` es `ios`/`macos` y `revenueCatApiKey` devuelve la llave; en Android `platformName` es `android` y la llave es `null`
+- [x] 2.2 Reemplazar `Platform.isIOS` en `lib/core/config/app_config.dart` por `platformName` y `revenueCatApiKey` basados en `defaultTargetPlatform`, y quitar `dart:io` si ya no se usa (D5)
+- [x] 2.3 Test (rojo) de `DefaultTelemetryClient`: `initPostHog` registra la super property `platform` con `AppConfig.platformName`, sin incluir correo ni otro dato personal
+- [x] 2.4 Registrar `platform` junto a `environment` en `DefaultTelemetryClient.initPostHog` (D9)
+- [x] 2.5 Revisar los comentarios de `RevenueCatSubscriptionStatusProvider` y de `AppConfig` que hablan de plataformas sin compras (siguen siendo correctos: Android es la única sin llave; el de `AppConfig` se reescribió junto a 2.2)
 
 ## 3. Barra de menús, atajos y comandos
 

@@ -153,6 +153,7 @@ Future<void> _runDeferredStartupWork() async {
     await DefaultTelemetryClient.initPostHog(
       AppConfig.postHogApiKey,
       isProd: AppConfig.isProd,
+      platform: AppConfig.platformName,
       onFeatureFlags: getIt<PostHogFeatureFlagClient>().notifyChanged,
     );
 
