@@ -47,6 +47,12 @@ class AppTheme {
       scaffoldBackgroundColor: _paper,
       textTheme: _textTheme(_ink),
       extensions: const [ReevoAccent.light],
+      // Hover (mouse) y foco (teclado) de filas, rail y botones en escritorio.
+      // El hover es neutro y sutil; el foco usa el óxido de marca para que se
+      // distinga del hover y de la fila seleccionada (`secondaryContainer`,
+      // un gris). Ver capability `macos-app-support`.
+      hoverColor: _ink.withValues(alpha: 0.06),
+      focusColor: ReevoAccent.light.unreadFavoriteAccent.withValues(alpha: 0.16),
       appBarTheme: AppBarTheme(
         backgroundColor: _paper,
         foregroundColor: _ink,
@@ -93,6 +99,8 @@ class AppTheme {
       scaffoldBackgroundColor: _darkSurface,
       textTheme: _textTheme(_darkOnSurface),
       extensions: const [ReevoAccent.dark],
+      hoverColor: _darkOnSurface.withValues(alpha: 0.08),
+      focusColor: ReevoAccent.dark.unreadFavoriteAccent.withValues(alpha: 0.28),
       appBarTheme: AppBarTheme(
         backgroundColor: _darkSurface,
         foregroundColor: _darkOnSurface,
