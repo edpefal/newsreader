@@ -51,15 +51,15 @@
 
 ## 6. Suscripciones en macOS
 
-- [ ] 6.1 Confirmar en RevenueCat (MCP o panel) que la app Apple App Store del proyecto cubre macOS con la misma llave pública y que los productos y el entitlement `pro` aplican a ambas plataformas
+- [x] 6.1 Confirmar en RevenueCat que la app Apple del proyecto cubre macOS con la misma llave pública: el proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`) y la documentación oficial dice que una app de Mac con el mismo bundle ID no necesita configuración especial (el tipo `mac_app_store` es para apps legacy). La confirmación final es la compra real de 6.3
 - [ ] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
 - [ ] 6.3 Pedir al usuario que pruebe en la Mac, con cuenta sandbox, abrir el paywall, comprar mensual y anual, y restaurar compras; y que una suscripción activa de iOS se reconozca en macOS con la misma cuenta
 - [ ] 6.4 Verificar que el paywall es diálogo desde 840dp y pantalla modal por debajo en la ventana de Mac
 
 ## 7. Distribución en Codemagic
 
-- [ ] 7.1 Agregar a `codemagic.yaml` el workflow `macos-testflight` (disparo manual, `mac_mini_m2`, Flutter 3.44.6, `xcode: latest`) con los pasos de D11: dependencias, firma de Mac App Store (app e instalador), build number de macOS, `flutter build macos --release --dart-define=APP_ENV=prod`, empaquetado `productbuild`/`productsign` y publicación a TestFlight sin enviar a revisión
-- [ ] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
+- [x] 7.1 Agregar a `codemagic.yaml` el workflow `macos-testflight` (disparo manual, `mac_mini_m2`, Flutter 3.44.6, `xcode: latest`) con los pasos de D11, incluida la verificación de que el binario conserva el App Sandbox; los flags del CLI de Codemagic se confirman en la primera corrida (7.3)
+- [x] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
 - [ ] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
 - [ ] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
 

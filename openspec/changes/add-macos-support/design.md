@@ -52,7 +52,7 @@ Google Cloud no tiene un tipo de cliente macOS: las apps de Mac usan el cliente 
 
 ### D5. Una sola condición de plataforma, basada en `defaultTargetPlatform`
 
-`AppConfig` deja de usar `Platform.isIOS` y expone `platformName` (`ios`, `macos`, `android`, derivado de `defaultTargetPlatform`) y `revenueCatApiKey` (la llave `appl_…` para `ios` y `macos`, `null` para el resto). `defaultTargetPlatform` se puede forzar en los tests con `debugDefaultTargetPlatformOverride`, y `dart:io` deja de ser necesario en `app_config.dart`. En RevenueCat una app "Apple App Store" cubre iOS y macOS con la misma llave pública, así que no hay llave nueva; se confirma en el panel (tarea 6.x).
+`AppConfig` deja de usar `Platform.isIOS` y expone `platformName` (`ios`, `macos`, `android`, derivado de `defaultTargetPlatform`) y `revenueCatApiKey` (la llave `appl_…` para `ios` y `macos`, `null` para el resto). `defaultTargetPlatform` se puede forzar en los tests con `debugDefaultTargetPlatformOverride`, y `dart:io` deja de ser necesario en `app_config.dart`. Para una app de Mac con el mismo bundle ID que la de iOS (compra universal), la documentación de RevenueCat ("Legacy Mac Apps") indica que no requiere ninguna configuración especial: no hace falta una app `mac_app_store` (ese tipo es para apps de Mac *legacy*) ni `forceUniversalAppStore` (solo si coexisten ambas). El proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`), así que no hay llave nueva; la compra real en la Mac (tarea 6.3) es la confirmación final.
 
 `platformName` también alimenta la propiedad de PostHog (D9): una sola fuente.
 
@@ -96,8 +96,9 @@ Un workflow `macos-testflight` en `codemagic.yaml` (`mac_mini_m2`, `flutter: 3.4
 2. Firma con la integración `reevo_asc_api_key`: `app-store-connect fetch-signing-files "$BUNDLE_ID" --platform MAC_OS --type MAC_APP_STORE --create` y lo mismo con el tipo de instalador, luego `keychain add-certificates` y `xcode-project use-profiles`.
 3. Build number: último de TestFlight **de macOS**, más uno. La numeración es independiente de la de iOS.
 4. `flutter build macos --release --dart-define=APP_ENV=prod --build-number=$N`. Los builds release de Flutter en macOS son universales por defecto.
-5. Empaquetado: `productbuild` y `productsign` con el certificado de instalador, según la documentación de Codemagic para la Mac App Store.
-6. Publicación a TestFlight con la integración de App Store Connect, sin enviar a revisión.
+5. Verificación de sandbox: `codesign -d --entitlements` sobre el `.app` firmado debe mostrar `com.apple.security.app-sandbox` en `true`, o el build falla antes de empaquetar. (Flutter solo desactiva el sandbox con `--ci` o `LUCI_CI=True`, no por detectar un bot genérico, así que Codemagic no lo afecta; la comprobación protege contra un cambio futuro de ese comportamiento, porque la Mac App Store rechaza un binario sin sandbox y el rechazo recién se ve al subirlo.)
+6. Empaquetado: `productbuild` y `productsign` con el certificado de instalador, según la documentación de Codemagic para la Mac App Store.
+7. Publicación a TestFlight con la integración de App Store Connect, sin enviar a revisión.
 
 El workflow de GitHub `codemagic-trigger.yml` gana un input `workflow` (`choice`: `ios-testflight` por defecto, `macos-testflight`), validado antes de llamar a la API. Los flags exactos del CLI de Codemagic (`--platform MAC_OS`, filtro de build number por plataforma) se confirman en la primera corrida real: el diseño fija la intención, no la sintaxis.
 

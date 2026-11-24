@@ -50,3 +50,95 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
+
+  # Build de macOS (Mac App Store) de disparo manual. Misma app y mismo bundle ID
+  # que iOS (compra universal), pero con su propia numeración de build en
+  # TestFlight. Ver openspec/changes/add-macos-support/design.md (D11).
+  macos-testflight:
+    name: macOS TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: reevo_asc_api_key
+    environment:
+      groups:
+        - appstore_credentials
+      vars:
+        BUNDLE_ID: "com.artlab.reevo"
+      # Fijo, igual que `ci.yml`: con `stable` un Flutter nuevo puede romper el
+      # primer build de Mac por motivos ajenos (ver `migrate-to-material-ui-packages`).
+      flutter: 3.44.6
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events: []
+    scripts:
+      - name: Instalar dependencias de Flutter
+        script: flutter pub get
+
+      - name: Configurar firma de macOS (App Store Connect API)
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --platform MAC_OS \
+            --type MAC_APP_STORE \
+            --create
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --platform MAC_OS \
+            --type MAC_INSTALLER_DISTRIBUTION \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles
+
+      - name: Resolver siguiente build number de macOS
+        script: |
+          APP_ID=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --json | \
+            python3 -c "import json,sys; d=json.load(sys.stdin); print((d[0] if isinstance(d, list) else d)['id'])")
+          # La numeración de macOS es independiente de la de iOS: se consulta
+          # solo la plataforma MAC_OS.
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_ID" --platform MAC_OS --all-versions)
+          NEXT_BUILD_NUMBER=$((LATEST_BUILD_NUMBER + 1))
+          echo "NEXT_BUILD_NUMBER=$NEXT_BUILD_NUMBER" >> $CM_ENV
+
+      - name: Compilar build de producción (universal)
+        script: |
+          flutter build macos --release \
+            --dart-define=APP_ENV=prod \
+            --build-number=$NEXT_BUILD_NUMBER
+
+      - name: Verificar que el binario conserva el App Sandbox
+        script: |
+          # La Mac App Store rechaza un binario sin sandbox, y el rechazo recién
+          # se ve al subirlo: se comprueba aquí sobre el .app ya firmado.
+          APP_PATH=$(find "$CM_BUILD_DIR/build/macos/Build/Products/Release" -maxdepth 1 -name "*.app" | head -1)
+          ENTITLEMENTS=$(codesign -d --entitlements :- "$APP_PATH" 2>/dev/null)
+          echo "$ENTITLEMENTS" | grep -A1 "com.apple.security.app-sandbox" | grep -q "<true/>" || {
+            echo "El binario no tiene com.apple.security.app-sandbox activo" >&2
+            echo "$ENTITLEMENTS" >&2
+            exit 1
+          }
+          echo "App Sandbox activo"
+
+      - name: Empaquetar y firmar el instalador
+        script: |
+          APP_PATH=$(find "$CM_BUILD_DIR/build/macos/Build/Products/Release" -maxdepth 1 -name "*.app" | head -1)
+          PKG_NAME="$(basename "$APP_PATH" .app).pkg"
+          cd "$(dirname "$APP_PATH")"
+          xcrun productbuild --component "$APP_PATH" /Applications/ unsigned.pkg
+          INSTALLER_CERT_NAME=$(keychain list-certificates | \
+            python3 -c "import json,sys; names=[c['common_name'] for c in json.load(sys.stdin) if 'Installer' in c['common_name']]; print(names[0] if names else '')")
+          if [ -z "$INSTALLER_CERT_NAME" ]; then
+            echo "No se encontró el certificado de instalador de Mac App Store" >&2
+            exit 1
+          fi
+          xcrun productsign --sign "$INSTALLER_CERT_NAME" unsigned.pkg "$PKG_NAME"
+          rm -f unsigned.pkg
+          echo "Instalador firmado: $PKG_NAME"
+
+    artifacts:
+      - build/macos/Build/Products/Release/*.pkg
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration

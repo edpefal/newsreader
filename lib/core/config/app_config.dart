@@ -62,8 +62,9 @@ class AppConfig {
   /// Llave pública de RevenueCat por plataforma (no es un secreto: viaja en el
   /// binario, igual que la publishable key de Supabase). Hay un solo proyecto
   /// de RevenueCat para dev y prod; sandbox vs producción lo decide la build.
-  /// iOS y macOS comparten la misma llave: en RevenueCat una app "Apple App
-  /// Store" cubre ambas plataformas y la compra es universal. `null` en las
+  /// iOS y macOS comparten la misma llave: la app de Mac usa el mismo bundle ID
+  /// que la de iOS (compra universal) y RevenueCat no pide configuración extra
+  /// para ese caso (docs "Legacy Mac Apps"). `null` en las
   /// plataformas sin compras (hoy Android): el proveedor de suscripciones no
   /// configura el SDK y trata al usuario como sin suscripción.
   static String? get revenueCatApiKey => switch (defaultTargetPlatform) {
