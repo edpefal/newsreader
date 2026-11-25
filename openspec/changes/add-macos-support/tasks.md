@@ -44,7 +44,7 @@
 
 - [x] 5.1 Verificado por el usuario en la Mac (build firmada de Debug, sandbox activo, backend dev): el login con Google entra al Inbox y trae sus fuentes
 - [x] 5.2 Verificado por el usuario en la Mac: el login con Apple funciona
-- [ ] 5.3 Con un usuario creado desde iOS, comprobar que el login con el mismo proveedor y correo en macOS abre la misma cuenta y no crea una nueva; si Supabase no vincula la identidad, detener y decidir el ajuste antes de seguir (D4)
+- [x] 5.3 Verificado por el usuario: el login con Google y con Apple en macOS abre la cuenta existente creada desde iOS, con sus fuentes, y no crea una nueva
 - [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
 - [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
 - [ ] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco; y que `Esc` cierra el detalle abierto tanto con la ventana ancha como angosta (el enganche del router no tiene test automático) y que un clic en una fila deja a `Esc` funcionando
