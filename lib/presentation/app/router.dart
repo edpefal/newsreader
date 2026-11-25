@@ -173,6 +173,9 @@ const double _kSummariesPaneWidth = 480;
 Widget _summariesScreen() => SummariesScreen(
       resolveSummaryArticles: getIt<ResolveSummaryArticles>(),
       resolveSummarySources: getIt<ResolveSummarySources>(),
+      // Absoluta: la lista queda fija en el panel izquierdo con un artículo ya
+      // abierto, así que no se puede deducir de la ubicación actual.
+      articleBasePath: '/summaries',
       onSummaryOpened: (id) => getIt<DismissDailySummary>().execute(id),
     );
 
@@ -297,6 +300,7 @@ GoRoute _inboxSummaryRoute() {
           summary: summary,
           resolveSummaryArticles: getIt<ResolveSummaryArticles>(),
           resolveSummarySources: getIt<ResolveSummarySources>(),
+          articleBasePath: '/summary/${summary.id}',
           onOpened: () => getIt<DismissDailySummary>().execute(summary.id),
         ),
       ),

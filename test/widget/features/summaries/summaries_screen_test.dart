@@ -34,6 +34,7 @@ Widget _buildSubject(
       child: SummariesView(
         resolveSummaryArticles: MockResolveSummaryArticles(),
         resolveSummarySources: MockResolveSummarySources(),
+        articleBasePath: '/summaries',
         onSummaryOpened: onSummaryOpened,
       ),
     ),
