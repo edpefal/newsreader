@@ -71,7 +71,7 @@
 
 ## 9. Cierre
 
-- [ ] 9.1 Actualizar `CLAUDE.md`: comandos (`flutter build macos`), estructura (`macos/`, `DesktopCommands`), regla de que `Platform.isIOS` no se usa y la condición vive en `AppConfig`, workflow de Codemagic de macOS y la regla de no probar en simulador (la Mac la prueba el usuario)
-- [ ] 9.2 Actualizar `README.md` con cómo compilar y correr en macOS
+- [x] 9.1 Actualizar `CLAUDE.md`: comando de macOS, estructura (`DesktopMenuBar`/`DesktopCommands`), regla de no usar `Platform.isIOS` (la condición vive en `AppConfig`), workflows de Codemagic, sección "Compatibilidad con Mac" (sandbox obligatorio, controles enfocables) y que la Mac la prueba el usuario
+- [x] 9.2 Actualizar `README.md` con cómo compilar y correr en macOS y cómo disparar el workflow `macos-testflight`
 - [ ] 9.3 Correr `flutter analyze` y `flutter test` sin fallos y formatear con `dart format` solo los archivos tocados
 - [ ] 9.4 Confirmar con el usuario, tras sus pruebas en la Mac, que todas las tareas están verificadas antes de archivar el change en el mismo PR final

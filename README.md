@@ -97,6 +97,8 @@ Las Edge Functions tienen sus propios tests de Deno:
   - Integración de App Store Connect API key (nombre `reevo_asc_api_key`) con acceso a `com.artlab.reevo`, para firma automática y resolución del build number.
   - Variable de entorno `CERTIFICATE_PRIVATE_KEY` (grupo `appstore_credentials`, marcada Secret) con la private key del certificado de distribución iOS.
 
+  **macOS**: el workflow **macOS TestFlight** (`macos-testflight`) compila el binario universal (Apple Silicon + Intel) con Flutter 3.44.6 fijo, lo firma con los certificados de Mac App Store (app e instalador, pedidos a la integración `reevo_asc_api_key`), verifica que conserve el App Sandbox y sube el `.pkg` a TestFlight. Es la misma app y el mismo bundle ID que iOS (compra universal), pero con numeración de build propia. Se dispara igual, desde Codemagic o desde GitHub (**Actions → Codemagic Trigger → Run workflow**, eligiendo `macos-testflight` en el input `workflow`; `ios-testflight` es el valor por defecto).
+
   El build se marca con `testFlightInternalTestingOnly: true` al firmar, así que queda disponible automáticamente para todos los testers internos de la cuenta (Apple no permite asignar builds a grupos internos por API — solo a grupos externos vía `beta_groups`).
 
 ## Feeds generados por email (setup de infraestructura)
@@ -139,6 +141,8 @@ flutter pub get
 flutter run                              # APP_ENV=dev por defecto (proyecto Supabase reevo-dev)
 flutter run --dart-define=APP_ENV=prod   # apunta a producción (reevo)
 ```
+
+Para macOS: `flutter run -d macos`. La app usa Sign in with Apple y un grupo de llavero (para Google), así que una build firmada necesita un perfil de desarrollo de macOS en tu cuenta de Apple Developer; sin él, `flutter build macos` falla al firmar. Para comprobar solo que compila: `xcodebuild -workspace macos/Runner.xcworkspace -scheme Runner -configuration Debug CODE_SIGNING_ALLOWED=NO CODE_SIGN_ENTITLEMENTS= build`. Los pods de macOS se instalan solos con `flutter build`/`flutter run`; a mano, `(cd macos && pod install)`.
 
 Tras cambiar modelos de Hive: `dart run build_runner build`. Tras tocar `lib/l10n/*.arb`: `flutter gen-l10n`.
 

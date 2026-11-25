@@ -12,6 +12,7 @@ En `/opsx:explore`, hacer **una sola pregunta por turno** y esperar la respuesta
 flutter pub get                          # instalar dependencias
 flutter run                              # correr la app (APP_ENV=dev por defecto → reevo-dev)
 flutter run --dart-define=APP_ENV=prod   # solo si alguien lo pide: apunta a prod (reevo)
+flutter run -d macos                     # correr en Mac (necesita perfil de desarrollo de macOS, ver README)
 flutter test                             # correr todos los tests
 flutter test test/unit/                  # solo unit tests
 flutter test test/widget/                # solo widget tests
@@ -142,7 +143,7 @@ lib/
 │   └── sync/                      # sincronización con Supabase (todos los features)
 │       └── domain/usecases/       # SyncUserData, ClearLocalUserData
 └── presentation/                  # elementos a nivel de app (no de feature)
-    ├── app/                       # App widget + go_router config
+    ├── app/                       # App widget + go_router config + barra de menús de macOS (DesktopMenuBar) y su canal de comandos (DesktopCommands)
     ├── paywall/                   # PaywallScreen + PaywallCubit + AppPaywallLauncher (paywall propio)
     └── theme/                     # AppTheme + ThemeCubit
 ```
@@ -252,6 +253,7 @@ La app soporta inglés, español (neutro) y francés, vía el mecanismo oficial 
 - Una clase/widget por archivo.
 - Los widgets no contienen lógica de negocio; solo construyen UI y despachan eventos.
 - Inyectar dependencias por constructor; nunca instanciar servicios dentro de un widget.
+- Condiciones por plataforma: nunca `Platform.isIOS`/`dart:io` en `lib/`; se usa `AppConfig.platformName` o `defaultTargetPlatform`, que los tests pueden forzar con `debugDefaultTargetPlatformOverride`. Hoy la app corre en iOS, macOS y Android (sin compras).
 - Íconos de fuente: siempre `SourceIcon` (`core/widgets/`), que ya resuelve el fallback a la inicial en óxido; avatares redondos apilados son la excepción y repiten ese fallback.
 - Color de marca: el óxido vive en `ReevoAccent` (`core/theme/`), no en `ColorScheme`. Para tonos que no existen en el tema (ej. los beiges de las tarjetas de resumen) usar constantes locales con variante clara y oscura, no `surfaceContainerHighest`/`outlineVariant`, que en `AppTheme` son hairlines translúcidos que se leen grises.
 - `dart format`: formatear solo los archivos que tocaste. Correrlo sobre carpetas enteras reformatea archivos ajenos; revisar `git diff --stat` después.
@@ -262,7 +264,11 @@ La app soporta inglés, español (neutro) y francés, vía el mecanismo oficial 
 - Tests de Bloc/Cubit con `bloc_test`.
 - Los widget tests envuelven el widget bajo prueba en `MultiBlocProvider` con mocks.
 - Un test no debe depender del estado de otro test (sin estado compartido entre tests).
-- Las pruebas manuales en simulador/dispositivo (correr la app, navegar, tomar screenshots) las hace el usuario. No lancees `flutter run` en un simulador ni automatices taps para verificar cambios de UI, salvo que el usuario lo pida explícitamente.
+- Las pruebas manuales en simulador/dispositivo/Mac (correr la app, navegar, tomar screenshots) las hace el usuario. No lancees `flutter run` en un simulador ni automatices taps para verificar cambios de UI, salvo que el usuario lo pida explícitamente.
+
+## Compatibilidad con Mac
+
+Reevo corre en macOS como app nativa de la Mac App Store (mismo bundle ID que iOS, compra universal; ver `openspec/specs/macos-app-support`). La ventana de Mac usa el mismo layout adaptativo que el iPad (rail y master-detail desde 840dp), así que todo lo de la sección siguiente aplica también ahí. Además: el App Sandbox es obligatorio (entitlements en `macos/Runner/*.entitlements`; un permiso nuevo se declara ahí, nunca desactivando el sandbox), los atajos y menús viven en `DesktopMenuBar`/`DesktopCommands`, y cualquier fila o control clicable nuevo debe ser enfocable (`InkWell`/`ListTile`), no un `GestureDetector` pelado.
 
 ## Compatibilidad con iPad
 
@@ -330,7 +336,7 @@ Todos los features se implementan por medio de OpenSpec (`/opsx:propose` → `/o
 
 **Archivar un change:** `openspec archive <name> --yes` aplica el delta al spec principal y mueve el change. Si el delta *reemplaza* escenarios de un requirement (los quita y agrega otros), el CLI se niega ("scenario(s) not present in the modified block"): en ese caso fusionar el requirement a mano en `openspec/specs/<capability>/spec.md`, correr `openspec validate --specs` y archivar con `--skip-specs`. `/opsx:apply`/`/opsx:propose` crean la rama y los artefactos; el change se cierra y archiva en el mismo PR final.
 
-**Pruebas en dispositivo:** las builds de prueba salen por TestFlight (Codemagic, trigger manual, `APP_ENV=prod`); un problema encontrado ahí se corrige en un change aparte, no reabriendo el archivado. CI de GitHub (`ci.yml`) corre `flutter analyze` + `flutter test` en cada PR.
+**Pruebas en dispositivo:** las builds de prueba salen por TestFlight (Codemagic, trigger manual, `APP_ENV=prod`; workflows `ios-testflight` y `macos-testflight`, que se eligen en el input `workflow` de `codemagic-trigger.yml`); un problema encontrado ahí se corrige en un change aparte, no reabriendo el archivado. CI de GitHub (`ci.yml`) corre `flutter analyze` + `flutter test` en cada PR.
 
 Nunca usar `git push` directo a `main` ni `--no-verify`/bypass de branch protection salvo que el usuario lo pida explícitamente.
 
