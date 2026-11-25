@@ -8,7 +8,7 @@
 - [x] 1.6 En `MainFlutterWindow.swift`: `minSize` 480×640 y tamaño inicial 1120×760 centrado cuando no hay frame previo
 - [x] 1.7 Generar el `AppIcon.appiconset` de macOS (16 a 1024) desde el maestro óxido `#C1401F`, ya redondeado y con margen según la plantilla de Apple (D13)
 - [x] 1.8 Confirmar que la app compila para macOS (con `xcodebuild` sin firma: `flutter build macos --debug` firmado exige el perfil de 1.9) y que `flutter analyze` queda sin warnings
-- [ ] 1.9 Pedir al usuario que autorice y genere el perfil de desarrollo de macOS (Xcode con `-allowProvisioningUpdates` registra esta Mac y crea el perfil con Sign in with Apple y llavero en su cuenta de desarrollador); sin él no se puede ejecutar la app firmada en local ni probar el login
+- [x] 1.9 Generar el perfil de desarrollo de macOS (autorizado por el usuario): requirió iniciar sesión con el Apple ID en Xcode, `xcodebuild -allowProvisioningUpdates -allowProvisioningDeviceRegistration` (registró esta Mac y creó el perfil en la cuenta) y cambiar la identidad de firma de Debug de `-` a `Apple Development`. `flutter build macos --debug` firma y el binario conserva sandbox, Sign in with Apple y el grupo de llavero
 
 ## 2. Una sola condición de plataforma y telemetría
 
