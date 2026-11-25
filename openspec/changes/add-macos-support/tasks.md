@@ -43,7 +43,7 @@
 ## 5. Login y cuenta en macOS
 
 - [x] 5.1 Verificado por el usuario en la Mac (build firmada de Debug, sandbox activo, backend dev): el login con Google entra al Inbox y trae sus fuentes
-- [ ] 5.2 Pedir al usuario que verifique el login con Apple en la Mac
+- [x] 5.2 Verificado por el usuario en la Mac: el login con Apple funciona
 - [ ] 5.3 Con un usuario creado desde iOS, comprobar que el login con el mismo proveedor y correo en macOS abre la misma cuenta y no crea una nueva; si Supabase no vincula la identidad, detener y decidir el ajuste antes de seguir (D4)
 - [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
 - [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
