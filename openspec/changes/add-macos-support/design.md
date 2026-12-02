@@ -34,9 +34,9 @@ macOS se agrega como plataforma de la app existente en App Store Connect con el 
 
 *Alternativa descartada:* una app de Mac con otro bundle ID y compra separada. Obliga a vender dos veces, a duplicar la configuración de Google y de Apple, y a decidir cómo unir entitlements entre dos productos.
 
-### D2. Mínimo de macOS: 10.15, subible solo si un plugin lo exige
+### D2. Mínimo de macOS: 12.0 (empezó en 10.15; lo subió el Xcode de Codemagic)
 
-Se fija `MACOSX_DEPLOYMENT_TARGET = 10.15` en el `Podfile` y en el proyecto Xcode: es el mayor mínimo que declaran los plugins verificados (PostHog y Google Sign-In). `purchases_flutter` no lo declara; se verificó con `pod install` (purchases_flutter 10.19.3, `PurchasesHybridCommon 19.17.3`) y los 18 pods se resuelven con 10.15, así que el mínimo no sube. No se fija un mínimo más alto "por si acaso": cada versión que se excluye son usuarios que no pueden instalar.
+Se fija `MACOSX_DEPLOYMENT_TARGET = 10.15` en el `Podfile` y en el proyecto Xcode: es el mayor mínimo que declaran los plugins verificados (PostHog y Google Sign-In). `purchases_flutter` no lo declara; se verificó con `pod install` (purchases_flutter 10.19.3, `PurchasesHybridCommon 19.17.3`) y los 18 pods se resuelven con 10.15, así que, por los plugins, el mínimo no subía. **Actualización 2026-12-02:** la primera corrida de `macos-testflight` falló porque el Xcode `latest` de Codemagic solo acepta targets de 12.0 a 27.x ("deployment target is set to 10.15, but the range of supported deployment target versions is 12.0 to 27.2.x"), y Apple exige el SDK reciente para subir a la tienda; se sube a 12.0 en el `Podfile` y en `Runner.xcodeproj`. No se fija un mínimo más alto "por si acaso": cada versión que se excluye son usuarios que no pueden instalar.
 
 ### D3. Sandbox y entitlements
 

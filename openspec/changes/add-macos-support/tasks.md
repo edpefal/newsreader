@@ -1,7 +1,7 @@
 ## 1. Plataforma macOS y configuración nativa
 
 - [x] 1.1 Crear la carpeta `macos/` con `flutter create --platforms=macos .` y revisar `git status` para confirmar que no toca `ios/`, `android/` ni `lib/`
-- [x] 1.2 Fijar `MACOSX_DEPLOYMENT_TARGET = 10.15` en `macos/Podfile` y en `macos/Runner.xcodeproj`; correr `pod install` y, si `purchases_flutter` (`PurchasesHybridCommon 19.17.0`) exige más, subirlo al mínimo requerido y anotarlo en `design.md` (D2)
+- [x] 1.2 Fijar `MACOSX_DEPLOYMENT_TARGET` (hoy 12.0, ver D2) en `macos/Podfile` y en `macos/Runner.xcodeproj`; correr `pod install` y, si `purchases_flutter` (`PurchasesHybridCommon 19.17.0`) exige más, subirlo al mínimo requerido y anotarlo en `design.md` (D2)
 - [x] 1.3 Fijar el bundle ID `com.artlab.reevo` y el equipo de desarrollo en el proyecto de macOS, y la misma versión y build number que `pubspec.yaml`
 - [x] 1.4 Declarar en `DebugProfile.entitlements` y `Release.entitlements`: `app-sandbox`, `network.client`, `files.user-selected.read-write`, `com.apple.developer.applesignin` y `keychain-access-groups` con `$(AppIdentifierPrefix)com.artlab.reevo` (más lo de depuración de la plantilla solo en `DebugProfile`)
 - [x] 1.5 Completar `macos/Runner/Info.plist`: `CFBundleDisplayName` Reevo, `CFBundleLocalizations` (`en`, `es`, `fr`), `LSApplicationCategoryType` `public.app-category.news`, `ITSAppUsesNonExemptEncryption` en `false`, `GIDClientID` y el esquema URL invertido de Google (los mismos valores que `ios/Runner/Info.plist`)

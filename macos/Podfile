@@ -1,4 +1,4 @@
-platform :osx, '10.15'
+platform :osx, '12.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -39,12 +39,12 @@ post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
     # Algunos pods de terceros (AppAuth, GTMSessionFetcher, Promises) declaran
-    # mínimos de 10.11/10.12, por debajo del rango que acepta Xcode (10.13+):
+    # mínimos de 10.11/10.12, por debajo del rango que acepta Xcode (12.0+ en el Xcode de Codemagic):
     # se suben al mínimo del proyecto (ver design.md del change `add-macos-support`, D2).
     target.build_configurations.each do |config|
       current = config.build_settings['MACOSX_DEPLOYMENT_TARGET']
-      if current.nil? || Gem::Version.new(current) < Gem::Version.new('10.15')
-        config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.15'
+      if current.nil? || Gem::Version.new(current) < Gem::Version.new('12.0')
+        config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '12.0'
       end
     end
   end
