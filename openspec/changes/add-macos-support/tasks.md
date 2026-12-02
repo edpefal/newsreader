@@ -54,7 +54,7 @@
 - [x] 6.1 Confirmar en RevenueCat que la app Apple del proyecto cubre macOS con la misma llave pública: el proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`) y la documentación oficial dice que una app de Mac con el mismo bundle ID no necesita configuración especial (el tipo `mac_app_store` es para apps legacy). La confirmación final es la compra real de 6.3
 - [ ] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
 - [ ] 6.3 Pedir al usuario que pruebe en la Mac, con cuenta sandbox, abrir el paywall, comprar mensual y anual, y restaurar compras; y que una suscripción activa de iOS se reconozca en macOS con la misma cuenta
-- [ ] 6.4 Verificar que el paywall es diálogo desde 840dp y pantalla modal por debajo en la ventana de Mac
+- [x] 6.4 Verificar que el paywall es diálogo desde 840dp y pantalla modal por debajo en la ventana de Mac
 
 ## 7. Distribución en Codemagic
 
@@ -73,5 +73,5 @@
 
 - [x] 9.1 Actualizar `CLAUDE.md`: comando de macOS, estructura (`DesktopMenuBar`/`DesktopCommands`), regla de no usar `Platform.isIOS` (la condición vive en `AppConfig`), workflows de Codemagic, sección "Compatibilidad con Mac" (sandbox obligatorio, controles enfocables) y que la Mac la prueba el usuario
 - [x] 9.2 Actualizar `README.md` con cómo compilar y correr en macOS y cómo disparar el workflow `macos-testflight`
-- [ ] 9.3 Correr `flutter analyze` y `flutter test` sin fallos y formatear con `dart format` solo los archivos tocados
+- [x] 9.3 Correr `flutter analyze` y `flutter test` sin fallos y formatear con `dart format` solo los archivos tocados
 - [ ] 9.4 Confirmar con el usuario, tras sus pruebas en la Mac, que todas las tareas están verificadas antes de archivar el change en el mismo PR final
