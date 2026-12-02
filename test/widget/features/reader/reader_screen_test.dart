@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
@@ -209,6 +210,47 @@ void main() {
       );
 
       expect(find.text('Un artículo interesante'), findsOneWidget);
+    });
+
+    group('texto seleccionable', () {
+      // El override debe restaurarse dentro del propio test: el framework
+      // verifica las variables de `foundation` antes de correr los tearDown.
+      Future<void> pumpOn(WidgetTester tester, TargetPlatform platform) async {
+        debugDefaultTargetPlatformOverride = platform;
+        try {
+          await tester.pumpWidget(
+            _buildSubject(tArticle, mockMarkAsRead, mockToggleFavorite),
+          );
+          await tester.pump();
+        } finally {
+          debugDefaultTargetPlatformOverride = null;
+        }
+      }
+
+      testWidgets('en macOS el cuerpo del lector es seleccionable', (
+        tester,
+      ) async {
+        await pumpOn(tester, TargetPlatform.macOS);
+
+        expect(find.byType(SelectionArea), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(SelectionArea),
+            matching: find.byType(HtmlWidget),
+          ),
+          findsOneWidget,
+        );
+      });
+
+      for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+        testWidgets('en $platform el lector no cambia su comportamiento', (
+          tester,
+        ) async {
+          await pumpOn(tester, platform);
+
+          expect(find.byType(SelectionArea), findsNothing);
+        });
+      }
     });
 
     testWidgets('muestra el autor y la fecha', (tester) async {
