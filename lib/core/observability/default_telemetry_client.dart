@@ -12,6 +12,10 @@ class DefaultTelemetryClient implements TelemetryClient {
   /// posteriores al primer logout de la sesión.
   static String? _environment;
 
+  /// Igual que [_environment]: `reset()` también borra la super property
+  /// `platform`, así que se guarda para re-registrarla tras cada logout.
+  static String? _platform;
+
   /// Inicializa el SDK de PostHog. Se llama por separado de [init] (y antes
   /// que cualquier `trackEvent`/`setUserId`), porque `init` recién arranca
   /// Sentry al final de `main()`, envolviendo `runApp` en su zona -- si
@@ -21,7 +25,10 @@ class DefaultTelemetryClient implements TelemetryClient {
   ///
   /// Dev y prod comparten el mismo proyecto de PostHog (el plan free solo
   /// permite 1 Project); se distinguen registrando `environment` como super
-  /// property, que queda adjunta a todos los eventos siguientes.
+  /// property, que queda adjunta a todos los eventos siguientes. Lo mismo hace
+  /// [platform] (`ios`, `macos`, `android`), para poder segmentar el uso por
+  /// plataforma (capability `product-analytics`); es un valor fijo del
+  /// dispositivo, sin datos del usuario.
   ///
   /// También deja listos los feature flags (capability `feature-flags`): el
   /// entorno se manda como propiedad de persona para la evaluación, porque la
@@ -32,6 +39,7 @@ class DefaultTelemetryClient implements TelemetryClient {
   static Future<void> initPostHog(
     String apiKey, {
     required bool isProd,
+    required String platform,
     void Function()? onFeatureFlags,
   }) async {
     await Posthog().setup(
@@ -50,7 +58,9 @@ class DefaultTelemetryClient implements TelemetryClient {
         ..onFeatureFlags = onFeatureFlags,
     );
     _environment = isProd ? 'production' : 'development';
+    _platform = platform;
     await Posthog().register('environment', _environment!);
+    await Posthog().register('platform', _platform!);
     await Posthog().setPersonPropertiesForFlags({'environment': _environment!});
   }
 
@@ -122,6 +132,10 @@ class DefaultTelemetryClient implements TelemetryClient {
           final environment = _environment;
           if (environment != null) {
             unawaited(Posthog().register('environment', environment));
+            final platform = _platform;
+            if (platform != null) {
+              unawaited(Posthog().register('platform', platform));
+            }
             // `reset()` también borra las propiedades de persona para flags y
             // recarga los flags como anónimo: sin esto el flag condicionado
             // por `environment` queda apagado en el login (cada arranque sin

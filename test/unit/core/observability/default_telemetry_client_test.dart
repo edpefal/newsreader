@@ -108,10 +108,54 @@ void main() {
     expect(call.arguments['properties'], containsPair('foo', 'bar'));
   });
 
+  test('initPostHog registra la plataforma como super property', () async {
+    await DefaultTelemetryClient.initPostHog('phc_test', isProd: false, platform: 'macos');
+
+    final call = postHogCalls.singleWhere(
+      (c) => c.method == 'register' && c.arguments['key'] == 'platform',
+    );
+    expect(call.arguments['value'], 'macos');
+  });
+
+  test('la plataforma es un valor fijo, sin datos del usuario', () async {
+    await DefaultTelemetryClient.initPostHog('phc_test', isProd: false, platform: 'ios');
+
+    final registered = {
+      for (final c in postHogCalls.where((c) => c.method == 'register'))
+        c.arguments['key']: c.arguments['value'],
+    };
+    expect(registered, {'environment': 'development', 'platform': 'ios'});
+  });
+
+  test(
+    'setUserId(null) vuelve a registrar la plataforma tras el reset',
+    () async {
+      await DefaultTelemetryClient.initPostHog('phc_test', isProd: false, platform: 'macos');
+      postHogCalls.clear();
+
+      sut.setUserId(null);
+      await _waitUntil(
+        () => postHogCalls.any(
+          (c) => c.method == 'register' && c.arguments['key'] == 'platform',
+        ),
+      );
+
+      final methods = postHogCalls.map((c) => c.method).toList();
+      final platformCall = postHogCalls.singleWhere(
+        (c) => c.method == 'register' && c.arguments['key'] == 'platform',
+      );
+      expect(platformCall.arguments['value'], 'macos');
+      expect(
+        postHogCalls.indexOf(platformCall),
+        greaterThan(methods.indexOf('reset')),
+      );
+    },
+  );
+
   test(
     'initPostHog manda solo el entorno como dato de evaluación de flags',
     () async {
-      await DefaultTelemetryClient.initPostHog('phc_test', isProd: false);
+      await DefaultTelemetryClient.initPostHog('phc_test', isProd: false, platform: 'macos');
 
       final call = postHogCalls.singleWhere(
         (c) => c.method == 'setPersonPropertiesForFlags',
@@ -126,7 +170,7 @@ void main() {
   test(
     'setUserId(null) vuelve a mandar el entorno para flags tras el reset',
     () async {
-      await DefaultTelemetryClient.initPostHog('phc_test', isProd: false);
+      await DefaultTelemetryClient.initPostHog('phc_test', isProd: false, platform: 'macos');
       postHogCalls.clear();
 
       sut.setUserId(null);

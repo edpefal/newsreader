@@ -34,11 +34,15 @@ class SummaryDetailBody extends StatefulWidget {
   /// con `AppBar` propia ya la lleva en el título y la desactiva.
   final bool showDate;
 
+  /// Ver [SummaryArticleRow.articleBasePath].
+  final String articleBasePath;
+
   const SummaryDetailBody({
     super.key,
     required this.summary,
     required this.resolveSummaryArticles,
     required this.resolveSummarySources,
+    required this.articleBasePath,
     this.onOpened,
     this.showDate = true,
   });
@@ -130,6 +134,7 @@ class _SummaryDetailBodyState extends State<SummaryDetailBody> {
       // Antes de resolver se usa el conteo guardado para que el contador no
       // parpadee de 0 a N; después, solo lo que realmente se muestra.
       articleCount: _resolved ? articles.length : sourceBlock.articleIds.length,
+      articleBasePath: widget.articleBasePath,
     );
   }
 

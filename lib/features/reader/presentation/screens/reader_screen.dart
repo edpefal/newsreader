@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -230,41 +231,46 @@ class _ReaderScreenState extends State<ReaderScreen>
               child: SingleChildScrollView(
                 controller: _scrollController,
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _MaxWidthCentered(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            article.title,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
+                child: _selectableOnMac(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _MaxWidthCentered(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              article.title,
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            _buildMeta(context, article),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
+                            const SizedBox(height: 8),
+                            Text(
+                              _buildMeta(context, article),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 20),
-                          const Divider(),
-                        ],
+                            const SizedBox(height: 20),
+                            const Divider(),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    // El contenido raw de email queda exento del ancho máximo
-                    // de lectura: se renderiza en un WebView aislado que ya
-                    // resuelve su propio layout (ver `looksLikeRawEmailHtml`).
-                    _isRawEmailArticle(article)
-                        ? _buildContent(context, article, theme)
-                        : _MaxWidthCentered(
-                            child: _buildContent(context, article, theme),
-                          ),
-                  ],
+                      const SizedBox(height: 16),
+                      // El contenido raw de email queda exento del ancho máximo
+                      // de lectura: se renderiza en un WebView aislado que ya
+                      // resuelve su propio layout (ver `looksLikeRawEmailHtml`).
+                      _isRawEmailArticle(article)
+                          // El WebView ya resuelve su propia selección.
+                          ? SelectionContainer.disabled(
+                              child: _buildContent(context, article, theme),
+                            )
+                          : _MaxWidthCentered(
+                              child: _buildContent(context, article, theme),
+                            ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -276,6 +282,14 @@ class _ReaderScreenState extends State<ReaderScreen>
         ),
       ),
     );
+  }
+
+  /// En Mac el texto del lector se puede seleccionar y copiar (`⌘C` y el menú
+  /// Edición actúan sobre la selección). En iOS y Android se deja como está:
+  /// habilitarlo allí es un cambio de producto aparte.
+  Widget _selectableOnMac(Widget child) {
+    if (defaultTargetPlatform != TargetPlatform.macOS) return child;
+    return SelectionArea(child: child);
   }
 
   Widget _buildContent(BuildContext context, Article article, ThemeData theme) {

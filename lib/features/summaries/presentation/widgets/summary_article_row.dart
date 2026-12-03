@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:newsreader/core/domain/entities/article.dart';
 import 'package:newsreader/core/navigation/route_path.dart';
@@ -12,7 +11,17 @@ class SummaryArticleRow extends StatelessWidget {
 
   final Article article;
 
-  const SummaryArticleRow({super.key, required this.article});
+  /// Ruta de la que cuelga el lector (`<articleBasePath>/article/<id>`). Es
+  /// explícita y no se deduce de la ubicación actual: la lista del resumen
+  /// sigue visible en el panel izquierdo con un artículo ya abierto, y ahí la
+  /// ubicación ya incluye `/article/<otro id>`.
+  final String articleBasePath;
+
+  const SummaryArticleRow({
+    super.key,
+    required this.article,
+    required this.articleBasePath,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -70,10 +79,9 @@ class SummaryArticleRow extends StatelessWidget {
   }
 
   void _openArticle(BuildContext context) {
-    final basePath = GoRouterState.of(context).uri.path;
     openDetailRoute(
       context: context,
-      path: joinRoutePath(basePath, 'article/${article.id}'),
+      path: joinRoutePath(articleBasePath, 'article/${article.id}'),
       extra: article,
       onOpened: () {},
     );

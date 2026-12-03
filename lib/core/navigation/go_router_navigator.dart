@@ -27,5 +27,8 @@ class GoRouterNavigator implements AppNavigator {
   void goToArchive(BuildContext context) => context.push('/archive');
 
   @override
+  void goToSettings(BuildContext context) => context.push('/settings');
+
+  @override
   void pop(BuildContext context) => context.pop();
 }

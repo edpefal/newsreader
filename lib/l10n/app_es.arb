@@ -229,5 +229,19 @@
   "commonRestoreNothingFound": "No encontramos compras para restaurar.",
   "commonRestoreSuccess": "Compras restauradas.",
   "commonManageSubscription": "Administrar suscripción",
-  "accountDeleteSubscriptionNotice": "Eliminar tu cuenta no cancela tu suscripción de Apple. Cancélala desde los ajustes de tu Apple ID para que no se te siga cobrando."
+  "accountDeleteSubscriptionNotice": "Eliminar tu cuenta no cancela tu suscripción de Apple. Cancélala desde los ajustes de tu Apple ID para que no se te siga cobrando.",
+  "desktopMenuSettings": "Ajustes…",
+  "desktopMenuEdit": "Edición",
+  "desktopMenuUndo": "Deshacer",
+  "desktopMenuRedo": "Rehacer",
+  "desktopMenuCut": "Cortar",
+  "desktopMenuCopy": "Copiar",
+  "desktopMenuPaste": "Pegar",
+  "desktopMenuSelectAll": "Seleccionar todo",
+  "desktopMenuView": "Ver",
+  "desktopMenuSync": "Sincronizar",
+  "desktopMenuSearch": "Buscar",
+  "desktopMenuWindow": "Ventana",
+  "desktopMenuHelp": "Ayuda",
+  "desktopMenuSupport": "Soporte de Reevo"
 }

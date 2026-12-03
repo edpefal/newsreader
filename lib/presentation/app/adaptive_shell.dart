@@ -1,17 +1,22 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:newsreader/core/auth/auth_client.dart';
 import 'package:newsreader/core/di/injection.dart';
+import 'package:newsreader/core/navigation/app_navigator.dart';
 import 'package:newsreader/core/utils/window_size_class.dart';
 import 'package:newsreader/features/archive/presentation/cubit/archive_cubit.dart';
 import 'package:newsreader/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:newsreader/features/inbox/presentation/cubit/inbox_cubit.dart';
+import 'package:newsreader/features/inbox/presentation/refresh_inbox.dart';
 import 'package:newsreader/features/sources/presentation/cubit/sources_cubit.dart';
 import 'package:newsreader/features/summaries/presentation/cubit/summaries_cubit.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
 import 'package:newsreader/presentation/app/branch_root_paths.dart';
+import 'package:newsreader/presentation/app/desktop_commands.dart';
 import 'package:newsreader/presentation/theme/app_theme.dart';
 
 /// Índices de tabs cuyo contenido soporta búsqueda: Inbox, Favoritos y
@@ -25,7 +30,16 @@ const _searchableTabIndices = {0, 1, 2, 3};
 class AdaptiveShell extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
 
-  const AdaptiveShell({super.key, required this.navigationShell});
+  /// Comandos que llegan desde la barra de menús de macOS (`⌘R`, `⌘F`, `⌘,`).
+  final DesktopCommands desktopCommands;
+  final AppNavigator navigator;
+
+  const AdaptiveShell({
+    super.key,
+    required this.navigationShell,
+    required this.desktopCommands,
+    required this.navigator,
+  });
 
   @override
   State<AdaptiveShell> createState() => _AdaptiveShellState();
@@ -42,11 +56,51 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
 
   bool _isSearching = false;
   final _searchController = TextEditingController();
+  final _searchFocusNode = FocusNode();
+  StreamSubscription<DesktopCommand>? _commandsSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _commandsSubscription = widget.desktopCommands.stream.listen(
+      _onDesktopCommand,
+    );
+  }
 
   @override
   void dispose() {
+    _commandsSubscription?.cancel();
+    _searchFocusNode.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  /// En compact con un detalle empujado a pantalla completa el shell oculta
+  /// su AppBar (y con él el campo de búsqueda): ahí `⌘F` no tiene nada que
+  /// abrir. En expanded el AppBar siempre está.
+  bool get _isChromeVisible =>
+      context.windowSizeClass == WindowSizeClass.expanded ||
+      branchRootPaths.contains(GoRouterState.of(context).uri.path);
+
+  void _onDesktopCommand(DesktopCommand command) {
+    if (!mounted) return;
+    switch (command) {
+      case DesktopCommand.sync:
+        unawaited(refreshInbox(context));
+      case DesktopCommand.settings:
+        widget.navigator.goToSettings(context);
+      case DesktopCommand.search:
+        final canSearch = _searchableTabIndices.contains(
+          widget.navigationShell.currentIndex,
+        );
+        if (!canSearch || !_isChromeVisible) return;
+        // Abre la búsqueda (no la alterna: un segundo `⌘F` con la búsqueda ya
+        // abierta solo devuelve el foco al campo).
+        if (!_isSearching) setState(() => _isSearching = true);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _searchFocusNode.requestFocus();
+        });
+    }
   }
 
   void _search(BuildContext context, String query) {
@@ -94,6 +148,7 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
       title: _isSearching
           ? TextField(
               controller: _searchController,
+              focusNode: _searchFocusNode,
               autofocus: true,
               decoration: InputDecoration(
                 hintText: currentIndex == 3
