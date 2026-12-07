@@ -46,8 +46,10 @@
 - [x] 5.2 Verificado por el usuario en la Mac: el login con Apple funciona
 - [x] 5.3 Verificado por el usuario: el login con Google y con Apple en macOS abre la cuenta existente creada desde iOS, con sus fuentes, y no crea una nueva
 - [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
+  - Estado 2026-12-06: verificado en la app (importar OPML dentro del sandbox, exportar y panel de compartir anclado); falta que el usuario lo dé por bueno.
 - [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
 - [ ] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco; y que `Esc` cierra el detalle abierto tanto con la ventana ancha como angosta (el enganche del router no tiene test automático) y que un clic en una fila deja a `Esc` funcionando
+  - Estado 2026-12-06: comprobados `⌘A`/`⌘X`/`⌘V`/`⌘Z` en el buscador y `⌘C` en el lector (con `SelectionArea` solo en macOS) y en el artículo web (reenvío en `MainFlutterWindow`). Falta Edición > Copiar, `⌘X`/`⌘V`/`⌘A` en el artículo web y `Esc` (manual).
 
 ## 6. Suscripciones en macOS
 
@@ -61,11 +63,14 @@
 - [x] 7.1 Agregar a `codemagic.yaml` el workflow `macos-testflight` (disparo manual, `mac_mini_m2`, Flutter 3.44.6, `xcode: latest`) con los pasos de D11, incluida la verificación de que el binario conserva el App Sandbox; los flags del CLI de Codemagic se confirman en la primera corrida (7.3)
 - [x] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
 - [ ] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
+  - Estado 2026-12-06: dos corridas de `macos-testflight` fallidas. La 1ª por el target 10.15 (resuelto, 12.0). La 2ª porque el `lipo` de Xcode 27 admite una sola arquitectura en `-verify_arch` y Flutter 3.44.6 le pasa `arm64 x86_64`; reproducido en local con Xcode 27.2. Bloqueada hasta actualizar Flutter (change aparte).
 - [ ] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
+  - Estado 2026-12-06: sin builds de macOS en App Store Connect; depende de 7.3.
 
 ## 8. Ficha de la Mac App Store (pasos manuales, uno a la vez)
 
 - [ ] 8.1 Agregar la plataforma macOS a la app existente en App Store Connect y crear la versión de macOS con el mismo número que iOS
+  - Estado 2026-12-06: en App Store Connect solo hay versiones de iOS.
 - [ ] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
 - [ ] 8.3 Enviar la versión de macOS a revisión
 
