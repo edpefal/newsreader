@@ -10,7 +10,8 @@ workflows:
         - appstore_credentials
       vars:
         BUNDLE_ID: "com.artlab.reevo"
-      flutter: stable
+      # Fijo, igual que `ci.yml`.
+      flutter: 3.47.9
       xcode: latest
       cocoapods: default
     triggering:
@@ -66,8 +67,8 @@ workflows:
       vars:
         BUNDLE_ID: "com.artlab.reevo"
       # Fijo, igual que `ci.yml`: con `stable` un Flutter nuevo puede romper el
-      # primer build de Mac por motivos ajenos (ver `migrate-to-material-ui-packages`).
-      flutter: 3.44.6
+      # build por motivos ajenos (ver `migrate-to-material-ui-packages`).
+      flutter: 3.47.9
       xcode: latest
       cocoapods: default
     triggering:
