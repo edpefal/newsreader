@@ -18,7 +18,8 @@
 
 - [x] 4.1 Pin de `ci.yml` a 3.47.9 y actualizar su comentario
 - [x] 4.2 `flutter: 3.47.9` en `ios-testflight` y `macos-testflight` de `codemagic.yaml`
-- [ ] 4.3 Con confirmación del usuario, push, PR y disparo de `macos-testflight` e `ios-testflight`
+- [x] 4.3 Con confirmación del usuario, push, PR y disparo de `macos-testflight` e `ios-testflight`
+  - 2026-12-07: PR #87 abierto contra `add-macos-support-impl`; builds de Codemagic `6b16f0fbd3c81bc9c0595b32` (macOS) y `6b16f1069b7eac23495b6431` (iOS).
 
 ## 5. Verificación y cierre
 
