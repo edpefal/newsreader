@@ -24,5 +24,6 @@
 ## 5. Verificación y cierre
 
 - [ ] 5.1 El usuario recorre las builds de TestFlight en iPhone, iPad y Mac
+  - Estado 2026-12-07: versión 1.12.0+13. iOS build 27 en TestFlight (`VALID`, mínimo iOS 15.0), falta que el usuario lo recorra. macOS aún sin build en TestFlight.
 - [x] 5.2 Actualizar `CLAUDE.md` y `README.md` si citan versiones o mínimos
 - [ ] 5.3 Marcar 7.3 y 7.4 de `add-macos-support` según el resultado

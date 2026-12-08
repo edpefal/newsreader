@@ -63,6 +63,7 @@
 - [x] 7.1 Agregar a `codemagic.yaml` el workflow `macos-testflight` (disparo manual, `mac_mini_m2`, Flutter 3.44.6, `xcode: latest`) con los pasos de D11, incluida la verificación de que el binario conserva el App Sandbox; los flags del CLI de Codemagic se confirman en la primera corrida (7.3)
 - [x] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
 - [ ] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
+  - Estado 2026-12-07: con Flutter 3.47.9 (change `upgrade-flutter-to-3-47`, PR #87) compila y pasa la verificación de sandbox; falló al firmar el instalador y se corrigió en `94861d5`. Pendiente el resultado del build `6b176f6512f9441f7830524d`, que además crea el certificado de instalador si no existe.
   - Estado 2026-12-06: dos corridas de `macos-testflight` fallidas. La 1ª por el target 10.15 (resuelto, 12.0). La 2ª porque el `lipo` de Xcode 27 admite una sola arquitectura en `-verify_arch` y Flutter 3.44.6 le pasa `arm64 x86_64`; reproducido en local con Xcode 27.2. Bloqueada hasta actualizar Flutter (change aparte).
 - [ ] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
   - Estado 2026-12-06: sin builds de macOS en App Store Connect; depende de 7.3.
