@@ -64,8 +64,8 @@
 - [x] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
 - [x] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
   - Estado 2026-12-07: hecho. El build `6b1773bfcce4cedc025ce6aa` pasó completo y subió a App Store Connect.
-- [ ] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
-  - Estado 2026-12-07: macOS 1.12.0 (1) en TestFlight, `VALID`, mínimo 12.0, en pruebas internas. Falta `lipo -archs` sobre la app instalada.
+- [x] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
+  - Estado 2026-12-08: hecho. App instalada desde TestFlight, 1.12.0 (1); ejecutable y frameworks con `x86_64 arm64`, sandbox activo.
 
 ## 8. Ficha de la Mac App Store (pasos manuales, uno a la vez)
 
