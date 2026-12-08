@@ -62,16 +62,15 @@
 
 - [x] 7.1 Agregar a `codemagic.yaml` el workflow `macos-testflight` (disparo manual, `mac_mini_m2`, Flutter 3.44.6, `xcode: latest`) con los pasos de D11, incluida la verificación de que el binario conserva el App Sandbox; los flags del CLI de Codemagic se confirman en la primera corrida (7.3)
 - [x] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
-- [ ] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
-  - Estado 2026-12-07: con Flutter 3.47.9 (change `upgrade-flutter-to-3-47`, PR #87) compila y pasa la verificación de sandbox; falló al firmar el instalador y se corrigió en `94861d5`. Pendiente el resultado del build `6b176f6512f9441f7830524d`, que además crea el certificado de instalador si no existe.
-  - Estado 2026-12-06: dos corridas de `macos-testflight` fallidas. La 1ª por el target 10.15 (resuelto, 12.0). La 2ª porque el `lipo` de Xcode 27 admite una sola arquitectura en `-verify_arch` y Flutter 3.44.6 le pasa `arm64 x86_64`; reproducido en local con Xcode 27.2. Bloqueada hasta actualizar Flutter (change aparte).
+- [x] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
+  - Estado 2026-12-07: hecho. El build `6b1773bfcce4cedc025ce6aa` pasó completo y subió a App Store Connect.
 - [ ] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
-  - Estado 2026-12-06: sin builds de macOS en App Store Connect; depende de 7.3.
+  - Estado 2026-12-07: macOS 1.12.0 (1) en TestFlight, `VALID`, mínimo 12.0, en pruebas internas. Falta `lipo -archs` sobre la app instalada.
 
 ## 8. Ficha de la Mac App Store (pasos manuales, uno a la vez)
 
-- [ ] 8.1 Agregar la plataforma macOS a la app existente en App Store Connect y crear la versión de macOS con el mismo número que iOS
-  - Estado 2026-12-06: en App Store Connect solo hay versiones de iOS.
+- [x] 8.1 Agregar la plataforma macOS a la app existente en App Store Connect y crear la versión de macOS con el mismo número que iOS
+  - Estado 2026-12-07: hecho. El usuario agregó la plataforma; versión 1.12.0 en `PREPARE_FOR_SUBMISSION`.
 - [ ] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
 - [ ] 8.3 Enviar la versión de macOS a revisión
 
