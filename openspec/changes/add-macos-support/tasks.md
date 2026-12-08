@@ -45,8 +45,8 @@
 - [x] 5.1 Verificado por el usuario en la Mac (build firmada de Debug, sandbox activo, backend dev): el login con Google entra al Inbox y trae sus fuentes
 - [x] 5.2 Verificado por el usuario en la Mac: el login con Apple funciona
 - [x] 5.3 Verificado por el usuario: el login con Google y con Apple en macOS abre la cuenta existente creada desde iOS, con sus fuentes, y no crea una nueva
-- [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
-  - Estado 2026-12-06: verificado en la app (importar OPML dentro del sandbox, exportar y panel de compartir anclado); falta que el usuario lo dé por bueno.
+- [x] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
+  - Estado 2026-12-08: hecho. El usuario lo confirmó en la app de TestFlight 1.12.0 (1).
 - [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
 - [x] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco; y que `Esc` cierra el detalle abierto tanto con la ventana ancha como angosta (el enganche del router no tiene test automático) y que un clic en una fila deja a `Esc` funcionando
   - Estado 2026-12-08: hecho. El usuario probó en la app de TestFlight 1.12.0 (1): Esc en ventana ancha y angosta, Edición > Copiar en lector y vista web, y atajos en campo de texto y vista web.
