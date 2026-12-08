@@ -93,7 +93,7 @@ No se toca `main.dart`. `preserve` pospone el primer frame y `remove` lo libera,
 Un workflow `macos-testflight` en `codemagic.yaml` (`mac_mini_m2`, `flutter: 3.44.6`, `xcode: latest`), disparo manual (`triggering.events: []`):
 
 1. `flutter pub get`.
-2. Firma con la integración `reevo_asc_api_key`: `app-store-connect fetch-signing-files "$BUNDLE_ID" --platform MAC_OS --type MAC_APP_STORE --create` y lo mismo con el tipo de instalador, luego `keychain add-certificates` y `xcode-project use-profiles`.
+2. Firma con la integración `reevo_asc_api_key`: `app-store-connect fetch-signing-files "$BUNDLE_ID" --platform MAC_OS --type MAC_APP_STORE --create` y el certificado de instalador con `app-store-connect certificates list|create --type MAC_INSTALLER_DISTRIBUTION --save` (`fetch-signing-files` no admite ese tipo; corregido el 2026-12-07 tras la corrida de 7.3), luego `keychain add-certificates` y `xcode-project use-profiles`.
 3. Build number: último de TestFlight **de macOS**, más uno. La numeración es independiente de la de iOS.
 4. `flutter build macos --release --dart-define=APP_ENV=prod --build-number=$N`. Los builds release de Flutter en macOS son universales por defecto.
 5. Verificación de sandbox: `codesign -d --entitlements` sobre el `.app` firmado debe mostrar `com.apple.security.app-sandbox` en `true`, o el build falla antes de empaquetar. (Flutter solo desactiva el sandbox con `--ci` o `LUCI_CI=True`, no por detectar un bot genérico, así que Codemagic no lo afecta; la comprobación protege contra un cambio futuro de ese comportamiento, porque la Mac App Store rechaza un binario sin sandbox y el rechazo recién se ve al subirlo.)
