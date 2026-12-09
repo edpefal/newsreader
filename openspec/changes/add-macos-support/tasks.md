@@ -76,7 +76,7 @@
   - Estado 2026-12-07: hecho. El usuario agregó la plataforma; versión 1.12.0 en `PREPARE_FOR_SUBMISSION`.
 - [x] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
   - Estado 2026-12-08: escritas en la versión de macOS 1.12.0 la descripción (es, en, fr; con la corrección del plan gratuito y del resumen diario) y las notas de revisión (ruta por Ajustes → Get Premium, verificada en el código). Las novedades no se pueden editar en la primera versión de una plataforma. Capturas de Mac: 5 de 2880 × 1800 preparadas en `~/Desktop/reevo-mac-screenshots/` (Inbox/lectura, resumen con menciones, resumen diario, fuentes, leídos); falta subirlas (manual, la API de capturas no se usa desde el CLI).
-  - Estado 2026-12-08: hecho. Cinco capturas de 2880 × 1800 subidas y ordenadas en en-US (idioma principal; es-MX y fr-FR no tienen capturas propias y heredan las del principal). Falta adjuntar el build 1 a la versión (8.3).
+  - Estado 2026-12-08: hecho. Cinco capturas de 2880 × 1800 subidas y ordenadas en en-US (idioma principal; es-MX y fr-FR sin capturas propias hasta subir las de `~/Desktop/reevo-mac-screenshots/es` y `/fr`, capturadas con la app lanzada en ese idioma solo para la sesión). Falta adjuntar el build 1 a la versión (8.3).
 - [ ] 8.3 Enviar la versión de macOS a revisión
 
 ## 9. Cierre
