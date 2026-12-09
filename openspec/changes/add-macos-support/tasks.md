@@ -75,7 +75,7 @@
 - [x] 8.1 Agregar la plataforma macOS a la app existente en App Store Connect y crear la versión de macOS con el mismo número que iOS
   - Estado 2026-12-07: hecho. El usuario agregó la plataforma; versión 1.12.0 en `PREPARE_FOR_SUBMISSION`.
 - [ ] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
-  - Estado 2026-12-08: escritas en la versión de macOS 1.12.0 la descripción (es, en, fr; con la corrección del plan gratuito y del resumen diario) y las notas de revisión (ruta por Ajustes → Get Premium, verificada en el código). Las novedades no se pueden editar en la primera versión de una plataforma. Faltan las capturas de Mac (manual).
+  - Estado 2026-12-08: escritas en la versión de macOS 1.12.0 la descripción (es, en, fr; con la corrección del plan gratuito y del resumen diario) y las notas de revisión (ruta por Ajustes → Get Premium, verificada en el código). Las novedades no se pueden editar en la primera versión de una plataforma. Capturas de Mac: 5 de 2880 × 1800 preparadas en `~/Desktop/reevo-mac-screenshots/` (Inbox/lectura, resumen con menciones, resumen diario, fuentes, leídos); falta subirlas (manual, la API de capturas no se usa desde el CLI).
 - [ ] 8.3 Enviar la versión de macOS a revisión
 
 ## 9. Cierre
