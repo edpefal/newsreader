@@ -13,6 +13,7 @@ import 'package:newsreader/core/domain/repositories/article_repository.dart';
 import 'package:newsreader/core/domain/repositories/source_repository.dart';
 import 'package:newsreader/core/domain/repositories/summary_repository.dart';
 import 'package:newsreader/core/feed/feed_sync_trigger.dart';
+import 'package:newsreader/core/navigation/app_navigator.dart';
 import 'package:newsreader/core/navigation/external_link_launcher.dart';
 import 'package:newsreader/core/navigation/route_extra_resolver.dart';
 import 'package:newsreader/core/observability/screen_view_observer.dart';
@@ -21,6 +22,7 @@ import 'package:newsreader/core/subscription/paywall_launcher.dart';
 import 'package:newsreader/core/subscription/subscription_status_provider.dart';
 import 'package:newsreader/core/utils/window_size_class.dart';
 import 'package:newsreader/core/widgets/adaptive_list_detail_scaffold.dart';
+import 'package:newsreader/core/widgets/escape_shortcut.dart';
 import 'package:newsreader/core/widgets/empty_detail_placeholder.dart';
 import 'package:newsreader/core/widgets/webview_flutter_article_web_view.dart';
 import 'package:newsreader/features/account/domain/usecases/delete_account.dart';
@@ -55,6 +57,8 @@ import 'package:newsreader/features/sync/domain/usecases/clear_local_user_data.d
 import 'package:newsreader/features/sync/domain/usecases/sync_user_data.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
 import 'package:newsreader/presentation/app/adaptive_shell.dart';
+import 'package:newsreader/presentation/app/close_open_detail.dart';
+import 'package:newsreader/presentation/app/desktop_commands.dart';
 
 /// Convierte el stream de cambios de sesión de [AuthClient] en un
 /// [Listenable], que es lo que espera `refreshListenable` de go_router para
@@ -139,11 +143,23 @@ Widget _adaptiveBranchShell(
   Widget child, {
   double? listWidth,
 }) {
-  if (context.windowSizeClass == WindowSizeClass.compact) return child;
-  return AdaptiveListDetailScaffold(
-    list: listScreen,
-    detail: child,
-    listWidth: listWidth ?? 380,
+  // `Esc` cierra el detalle abierto en ambos layouts: el panel derecho en
+  // expanded y la pantalla completa empujada en compact.
+  if (context.windowSizeClass == WindowSizeClass.compact) {
+    return Builder(
+      builder: (context) => EscapeShortcut(
+        onEscape: () => closeOpenDetail(context),
+        child: child,
+      ),
+    );
+  }
+  return Builder(
+    builder: (context) => AdaptiveListDetailScaffold(
+      list: listScreen,
+      detail: child,
+      listWidth: listWidth ?? 380,
+      onEscape: () => closeOpenDetail(context),
+    ),
   );
 }
 
@@ -157,6 +173,9 @@ const double _kSummariesPaneWidth = 480;
 Widget _summariesScreen() => SummariesScreen(
       resolveSummaryArticles: getIt<ResolveSummaryArticles>(),
       resolveSummarySources: getIt<ResolveSummarySources>(),
+      // Absoluta: la lista queda fija en el panel izquierdo con un artículo ya
+      // abierto, así que no se puede deducir de la ubicación actual.
+      articleBasePath: '/summaries',
       onSummaryOpened: (id) => getIt<DismissDailySummary>().execute(id),
     );
 
@@ -281,6 +300,7 @@ GoRoute _inboxSummaryRoute() {
           summary: summary,
           resolveSummaryArticles: getIt<ResolveSummaryArticles>(),
           resolveSummarySources: getIt<ResolveSummarySources>(),
+          articleBasePath: '/summary/${summary.id}',
           onOpened: () => getIt<DismissDailySummary>().execute(summary.id),
         ),
       ),
@@ -353,7 +373,11 @@ final appRouter = GoRouter(
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
-          AdaptiveShell(navigationShell: navigationShell),
+          AdaptiveShell(
+            navigationShell: navigationShell,
+            desktopCommands: getIt<DesktopCommands>(),
+            navigator: getIt<AppNavigator>(),
+          ),
       branches: [
         articleListBranch(
           rootPath: '/',

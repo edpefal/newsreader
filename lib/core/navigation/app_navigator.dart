@@ -11,5 +11,6 @@ abstract class AppNavigator {
 
   void goToAddSource(BuildContext context);
   void goToArchive(BuildContext context);
+  void goToSettings(BuildContext context);
   void pop(BuildContext context);
 }

@@ -7,18 +7,36 @@ on:
         description: "Rama a buildear en Codemagic"
         required: false
         default: main
+      workflow:
+        description: "Workflow de Codemagic a lanzar"
+        required: false
+        type: choice
+        options:
+          - ios-testflight
+          - macos-testflight
+        default: ios-testflight
 
 jobs:
-  trigger-ios-testflight:
+  trigger-codemagic-build:
     runs-on: ubuntu-latest
     steps:
-      - name: Disparar build ios-testflight en Codemagic
+      - name: Disparar build en Codemagic
         env:
           CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
           CODEMAGIC_APP_ID: "6a93d7e64dfa598798e17ef6"
-          CODEMAGIC_WORKFLOW_ID: "ios-testflight"
+          CODEMAGIC_WORKFLOW_ID: ${{ inputs.workflow || 'ios-testflight' }}
           BRANCH: ${{ inputs.branch }}
         run: |
+          # `choice` ya limita los valores desde la UI, pero no protege una
+          # llamada directa a la API: se valida antes de tocar Codemagic.
+          case "${CODEMAGIC_WORKFLOW_ID}" in
+            ios-testflight|macos-testflight) ;;
+            *)
+              echo "::error::Workflow inválido '${CODEMAGIC_WORKFLOW_ID}': usar ios-testflight o macos-testflight."
+              exit 1
+              ;;
+          esac
+
           response=$(curl --silent --show-error --fail-with-body \
             -X POST \
             -H "Content-Type: application/json" \

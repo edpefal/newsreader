@@ -13,6 +13,9 @@ class SummariesScreen extends StatelessWidget {
   final ResolveSummaryArticles resolveSummaryArticles;
   final ResolveSummarySources resolveSummarySources;
 
+  /// Ver [SummaryDetailBody.articleBasePath].
+  final String articleBasePath;
+
   /// Se invoca con el id del resumen mostrado al montarse (descarta la
   /// tarjeta de hoy del Inbox sin que este feature conozca al de Inbox).
   final void Function(String summaryId)? onSummaryOpened;
@@ -21,6 +24,7 @@ class SummariesScreen extends StatelessWidget {
     super.key,
     required this.resolveSummaryArticles,
     required this.resolveSummarySources,
+    required this.articleBasePath,
     this.onSummaryOpened,
   });
 
@@ -28,6 +32,7 @@ class SummariesScreen extends StatelessWidget {
   Widget build(BuildContext context) => SummariesView(
         resolveSummaryArticles: resolveSummaryArticles,
         resolveSummarySources: resolveSummarySources,
+        articleBasePath: articleBasePath,
         onSummaryOpened: onSummaryOpened,
       );
 }
@@ -35,12 +40,14 @@ class SummariesScreen extends StatelessWidget {
 class SummariesView extends StatelessWidget {
   final ResolveSummaryArticles resolveSummaryArticles;
   final ResolveSummarySources resolveSummarySources;
+  final String articleBasePath;
   final void Function(String summaryId)? onSummaryOpened;
 
   const SummariesView({
     super.key,
     required this.resolveSummaryArticles,
     required this.resolveSummarySources,
+    required this.articleBasePath,
     this.onSummaryOpened,
   });
 
@@ -61,6 +68,7 @@ class SummariesView extends StatelessWidget {
             summary: summary,
             resolveSummaryArticles: resolveSummaryArticles,
             resolveSummarySources: resolveSummarySources,
+            articleBasePath: articleBasePath,
             onOpened: () => onSummaryOpened?.call(summary.id),
           );
         },

@@ -721,4 +721,46 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get accountDeleteSubscriptionNotice =>
       'Eliminar tu cuenta no cancela tu suscripción de Apple. Cancélala desde los ajustes de tu Apple ID para que no se te siga cobrando.';
+
+  @override
+  String get desktopMenuSettings => 'Ajustes…';
+
+  @override
+  String get desktopMenuEdit => 'Edición';
+
+  @override
+  String get desktopMenuUndo => 'Deshacer';
+
+  @override
+  String get desktopMenuRedo => 'Rehacer';
+
+  @override
+  String get desktopMenuCut => 'Cortar';
+
+  @override
+  String get desktopMenuCopy => 'Copiar';
+
+  @override
+  String get desktopMenuPaste => 'Pegar';
+
+  @override
+  String get desktopMenuSelectAll => 'Seleccionar todo';
+
+  @override
+  String get desktopMenuView => 'Ver';
+
+  @override
+  String get desktopMenuSync => 'Sincronizar';
+
+  @override
+  String get desktopMenuSearch => 'Buscar';
+
+  @override
+  String get desktopMenuWindow => 'Ventana';
+
+  @override
+  String get desktopMenuHelp => 'Ayuda';
+
+  @override
+  String get desktopMenuSupport => 'Soporte de Reevo';
 }

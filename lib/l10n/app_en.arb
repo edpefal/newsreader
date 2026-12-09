@@ -345,5 +345,19 @@
   "commonRestoreNothingFound": "We couldn't find any purchases to restore.",
   "commonRestoreSuccess": "Purchases restored.",
   "commonManageSubscription": "Manage subscription",
-  "accountDeleteSubscriptionNotice": "Deleting your account doesn't cancel your Apple subscription. Cancel it in your Apple ID settings so you aren't charged again."
+  "accountDeleteSubscriptionNotice": "Deleting your account doesn't cancel your Apple subscription. Cancel it in your Apple ID settings so you aren't charged again.",
+  "desktopMenuSettings": "Settings…",
+  "desktopMenuEdit": "Edit",
+  "desktopMenuUndo": "Undo",
+  "desktopMenuRedo": "Redo",
+  "desktopMenuCut": "Cut",
+  "desktopMenuCopy": "Copy",
+  "desktopMenuPaste": "Paste",
+  "desktopMenuSelectAll": "Select All",
+  "desktopMenuView": "View",
+  "desktopMenuSync": "Sync",
+  "desktopMenuSearch": "Search",
+  "desktopMenuWindow": "Window",
+  "desktopMenuHelp": "Help",
+  "desktopMenuSupport": "Reevo Support"
 }

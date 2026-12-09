@@ -229,5 +229,19 @@
   "commonRestoreNothingFound": "Nous n'avons trouvé aucun achat à restaurer.",
   "commonRestoreSuccess": "Achats restaurés.",
   "commonManageSubscription": "Gérer l'abonnement",
-  "accountDeleteSubscriptionNotice": "Supprimer ton compte n'annule pas ton abonnement Apple. Annule-le dans les réglages de ton identifiant Apple pour ne plus être facturé."
+  "accountDeleteSubscriptionNotice": "Supprimer ton compte n'annule pas ton abonnement Apple. Annule-le dans les réglages de ton identifiant Apple pour ne plus être facturé.",
+  "desktopMenuSettings": "Paramètres…",
+  "desktopMenuEdit": "Édition",
+  "desktopMenuUndo": "Annuler",
+  "desktopMenuRedo": "Rétablir",
+  "desktopMenuCut": "Couper",
+  "desktopMenuCopy": "Copier",
+  "desktopMenuPaste": "Coller",
+  "desktopMenuSelectAll": "Tout sélectionner",
+  "desktopMenuView": "Présentation",
+  "desktopMenuSync": "Synchroniser",
+  "desktopMenuSearch": "Rechercher",
+  "desktopMenuWindow": "Fenêtre",
+  "desktopMenuHelp": "Aide",
+  "desktopMenuSupport": "Assistance Reevo"
 }

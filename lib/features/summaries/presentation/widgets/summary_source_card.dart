@@ -31,6 +31,9 @@ class SummarySourceCard extends StatelessWidget {
   /// artículos ya se resolvieron; 0 oculta el contador.
   final int articleCount;
 
+  /// Ver [SummaryArticleRow.articleBasePath].
+  final String articleBasePath;
+
   const SummarySourceCard({
     super.key,
     required this.title,
@@ -38,6 +41,7 @@ class SummarySourceCard extends StatelessWidget {
     required this.iconUrl,
     required this.articles,
     required this.articleCount,
+    required this.articleBasePath,
   });
 
   @override
@@ -101,7 +105,10 @@ class SummarySourceCard extends StatelessWidget {
                   ),
                   if (articles.isNotEmpty) const SizedBox(height: 8),
                   for (final article in articles)
-                    SummaryArticleRow(article: article),
+                    SummaryArticleRow(
+                      article: article,
+                      articleBasePath: articleBasePath,
+                    ),
                 ],
               ),
             ),

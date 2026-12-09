@@ -34,9 +34,9 @@ macOS se agrega como plataforma de la app existente en App Store Connect con el 
 
 *Alternativa descartada:* una app de Mac con otro bundle ID y compra separada. Obliga a vender dos veces, a duplicar la configuración de Google y de Apple, y a decidir cómo unir entitlements entre dos productos.
 
-### D2. Mínimo de macOS: 10.15, subible solo si un plugin lo exige
+### D2. Mínimo de macOS: 12.0 (empezó en 10.15; lo subió el Xcode de Codemagic)
 
-Se fija `MACOSX_DEPLOYMENT_TARGET = 10.15` en el `Podfile` y en el proyecto Xcode: es el mayor mínimo que declaran los plugins verificados (PostHog y Google Sign-In). `purchases_flutter` no lo declara, así que la primera tarea de implementación corre `pod install`; si CocoaPods rechaza el pod, se sube al valor que pida `PurchasesHybridCommon 19.17.0` y se documenta aquí. No se fija un mínimo más alto "por si acaso": cada versión que se excluye son usuarios que no pueden instalar.
+Se fija `MACOSX_DEPLOYMENT_TARGET = 10.15` en el `Podfile` y en el proyecto Xcode: es el mayor mínimo que declaran los plugins verificados (PostHog y Google Sign-In). `purchases_flutter` no lo declara; se verificó con `pod install` (purchases_flutter 10.19.3, `PurchasesHybridCommon 19.17.3`) y los 18 pods se resuelven con 10.15, así que, por los plugins, el mínimo no subía. **Actualización 2026-12-02:** la primera corrida de `macos-testflight` falló porque el Xcode `latest` de Codemagic solo acepta targets de 12.0 a 27.x ("deployment target is set to 10.15, but the range of supported deployment target versions is 12.0 to 27.2.x"), y Apple exige el SDK reciente para subir a la tienda; se sube a 12.0 en el `Podfile` y en `Runner.xcodeproj`. No se fija un mínimo más alto "por si acaso": cada versión que se excluye son usuarios que no pueden instalar.
 
 ### D3. Sandbox y entitlements
 
@@ -52,7 +52,7 @@ Google Cloud no tiene un tipo de cliente macOS: las apps de Mac usan el cliente 
 
 ### D5. Una sola condición de plataforma, basada en `defaultTargetPlatform`
 
-`AppConfig` deja de usar `Platform.isIOS` y expone `platformName` (`ios`, `macos`, `android`, derivado de `defaultTargetPlatform`) y `revenueCatApiKey` (la llave `appl_…` para `ios` y `macos`, `null` para el resto). `defaultTargetPlatform` se puede forzar en los tests con `debugDefaultTargetPlatformOverride`, y `dart:io` deja de ser necesario en `app_config.dart`. En RevenueCat una app "Apple App Store" cubre iOS y macOS con la misma llave pública, así que no hay llave nueva; se confirma en el panel (tarea 6.x).
+`AppConfig` deja de usar `Platform.isIOS` y expone `platformName` (`ios`, `macos`, `android`, derivado de `defaultTargetPlatform`) y `revenueCatApiKey` (la llave `appl_…` para `ios` y `macos`, `null` para el resto). `defaultTargetPlatform` se puede forzar en los tests con `debugDefaultTargetPlatformOverride`, y `dart:io` deja de ser necesario en `app_config.dart`. Para una app de Mac con el mismo bundle ID que la de iOS (compra universal), la documentación de RevenueCat ("Legacy Mac Apps") indica que no requiere ninguna configuración especial: no hace falta una app `mac_app_store` (ese tipo es para apps de Mac *legacy*) ni `forceUniversalAppStore` (solo si coexisten ambas). El proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`), así que no hay llave nueva; la compra real en la Mac (tarea 6.3) es la confirmación final.
 
 `platformName` también alimenta la propiedad de PostHog (D9): una sola fuente.
 
@@ -64,9 +64,9 @@ El mínimo de 480 deja que el usuario vea el layout compacto (drawer) si lo quie
 
 ### D7. Barra de menús: `PlatformMenuBar` + comandos por stream
 
-`PlatformMenuBar` (de Flutter, sin paquetes) se monta en el `builder` de `MaterialApp.router`, solo cuando `defaultTargetPlatform == macOS`, para tener `AppLocalizations` disponible. Menús: **Reevo** (Acerca de, Ajustes `⌘,`, Servicios, Ocultar, Ocultar otros, Mostrar todo, Salir), **Edición** (Deshacer, Rehacer, Cortar, Copiar, Pegar, Seleccionar todo), **Ver** (Sincronizar `⌘R`, Buscar `⌘F`, Pantalla completa), **Ventana** (Minimizar, Zoom, Traer todo al frente) y **Ayuda**. Los ítems estándar usan `PlatformProvidedMenuItem`; los de Edición invocan el `Intent` de texto correspondiente sobre el foco actual (`CopySelectionTextIntent`, `PasteTextIntent`, etc.), de modo que los campos de texto se comportan como en cualquier app de Mac.
+`PlatformMenuBar` (de Flutter, sin paquetes) se monta en el `builder` de `MaterialApp.router`, solo cuando `defaultTargetPlatform == macOS`, para tener `AppLocalizations` disponible. Menús: **Reevo** (Acerca de, Ajustes `⌘,`, Servicios, Ocultar, Ocultar otros, Mostrar todo, Salir), **Edición** (Deshacer, Rehacer, Cortar, Copiar, Pegar, Seleccionar todo), **Ver** (Sincronizar `⌘R`, Buscar `⌘F`, Pantalla completa), **Ventana** (Minimizar, Zoom, Traer todo al frente) y **Ayuda**. Los ítems estándar usan `PlatformProvidedMenuItem`; los de Edición invocan el `Intent` de texto correspondiente sobre el foco actual (`CopySelectionTextIntent`, `PasteTextIntent`, etc.), de modo que los campos de texto se comportan como en cualquier app de Mac. Esos ítems **no declaran atajo propio**: un atajo en el menú nativo lo reclama el sistema antes que nadie y `⌘C`/`⌘V` dejarían de llegarle al `WKWebView` del artículo web; los atajos de texto siguen resolviéndose por los `Shortcuts` de Flutter.
 
-Los ítems propios no conocen a las pantallas. Emiten un `DesktopCommand` (`sync`, `search`, `settings`) a un `DesktopCommands` (un `StreamController.broadcast` en `presentation/app/`) que se construye en `main.dart` y se pasa a `App` por constructor, igual que los cubits. `AdaptiveShell` se suscribe: `search` abre la búsqueda si la tab es buscable (reusa `_toggleSearch`; `autofocus: true` ya da el foco), `sync` llama a la misma función que el pull-to-refresh, `settings` navega con `AppNavigator`. Los ítems se deshabilitan cuando `AuthClient.isSignedIn` es falso (`App` ya observa `authStateChanges`).
+Los ítems propios no conocen a las pantallas. Emiten un `DesktopCommand` (`sync`, `search`, `settings`) a un `DesktopCommands` (un `StreamController.broadcast` en `presentation/app/`) que se registra en DI (como `AppNavigator`): `main.dart` se lo pasa a `App` por constructor, igual que los cubits, y el router a `AdaptiveShell`. `AdaptiveShell` se suscribe: `search` abre la búsqueda (no la alterna: un segundo `⌘F` solo devuelve el foco al campo) si la tab es buscable y el AppBar del shell está visible, que en compact con un detalle a pantalla completa no lo está, `sync` llama a la misma función que el pull-to-refresh, `settings` navega con `AppNavigator`. Los ítems se deshabilitan cuando `AuthClient.isSignedIn` es falso (`App` ya observa `authStateChanges`).
 
 Para que `⌘R` y el pull-to-refresh no diverjan, `_onRefresh` sale de `inbox_screen.dart` a una función pública del feature inbox (`refreshInbox(context)`), con sus SnackBars intactos; `AdaptiveShell` ya importa `InboxCubit`, así que no crea una dependencia nueva entre features.
 
@@ -93,11 +93,12 @@ No se toca `main.dart`. `preserve` pospone el primer frame y `remove` lo libera,
 Un workflow `macos-testflight` en `codemagic.yaml` (`mac_mini_m2`, `flutter: 3.44.6`, `xcode: latest`), disparo manual (`triggering.events: []`):
 
 1. `flutter pub get`.
-2. Firma con la integración `reevo_asc_api_key`: `app-store-connect fetch-signing-files "$BUNDLE_ID" --platform MAC_OS --type MAC_APP_STORE --create` y lo mismo con el tipo de instalador, luego `keychain add-certificates` y `xcode-project use-profiles`.
+2. Firma con la integración `reevo_asc_api_key`: `app-store-connect fetch-signing-files "$BUNDLE_ID" --platform MAC_OS --type MAC_APP_STORE --create` y el certificado de instalador con `app-store-connect certificates list|create --type MAC_INSTALLER_DISTRIBUTION --save` (`fetch-signing-files` no admite ese tipo; corregido el 2026-12-07 tras la corrida de 7.3), luego `keychain add-certificates` y `xcode-project use-profiles`.
 3. Build number: último de TestFlight **de macOS**, más uno. La numeración es independiente de la de iOS.
 4. `flutter build macos --release --dart-define=APP_ENV=prod --build-number=$N`. Los builds release de Flutter en macOS son universales por defecto.
-5. Empaquetado: `productbuild` y `productsign` con el certificado de instalador, según la documentación de Codemagic para la Mac App Store.
-6. Publicación a TestFlight con la integración de App Store Connect, sin enviar a revisión.
+5. Verificación de sandbox: `codesign -d --entitlements` sobre el `.app` firmado debe mostrar `com.apple.security.app-sandbox` en `true`, o el build falla antes de empaquetar. (Flutter solo desactiva el sandbox con `--ci` o `LUCI_CI=True`, no por detectar un bot genérico, así que Codemagic no lo afecta; la comprobación protege contra un cambio futuro de ese comportamiento, porque la Mac App Store rechaza un binario sin sandbox y el rechazo recién se ve al subirlo.)
+6. Empaquetado: `productbuild` y `productsign` con el certificado de instalador, según la documentación de Codemagic para la Mac App Store.
+7. Publicación a TestFlight con la integración de App Store Connect, sin enviar a revisión.
 
 El workflow de GitHub `codemagic-trigger.yml` gana un input `workflow` (`choice`: `ios-testflight` por defecto, `macos-testflight`), validado antes de llamar a la API. Los flags exactos del CLI de Codemagic (`--platform MAC_OS`, filtro de build number por plataforma) se confirman en la primera corrida real: el diseño fija la intención, no la sintaxis.
 

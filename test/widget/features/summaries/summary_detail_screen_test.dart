@@ -53,6 +53,7 @@ Widget _buildSubject(
           summary: summary,
           resolveSummaryArticles: resolver,
           resolveSummarySources: sourcesResolver,
+          articleBasePath: '/summary',
           onOpened: onOpened,
         ),
         routes: [
@@ -626,6 +627,7 @@ void main() {
               summary: tSummary,
               resolveSummaryArticles: resolver,
               resolveSummarySources: sourcesResolver,
+              articleBasePath: '/summary',
             ),
           ),
         ),

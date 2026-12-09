@@ -1,4 +1,4 @@
-import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
 
 /// Selecciona el backend de Supabase contra el que corre la app, según el
 /// dart-define `APP_ENV` (`dev` por defecto). Ver
@@ -45,18 +45,42 @@ class AppConfig {
   static const String postHogApiKey =
       'phc_uPfRbZA8WehSymjbD4wmBgs6ACVZXs8DiMEurY3CvqaN';
 
+  /// Plataforma en la que corre la app (`ios`, `macos` o `android`). Es la
+  /// única fuente de verdad para las condiciones por plataforma: se deriva de
+  /// `defaultTargetPlatform` (y no de `dart:io`) para poder forzarla en tests
+  /// con `debugDefaultTargetPlatformOverride`. Ver
+  /// `openspec/changes/add-macos-support/design.md` (D5).
+  static String get platformName => switch (defaultTargetPlatform) {
+    TargetPlatform.iOS => 'ios',
+    TargetPlatform.macOS => 'macos',
+    TargetPlatform.android => 'android',
+    TargetPlatform.fuchsia => 'fuchsia',
+    TargetPlatform.linux => 'linux',
+    TargetPlatform.windows => 'windows',
+  };
+
   /// Llave pública de RevenueCat por plataforma (no es un secreto: viaja en el
   /// binario, igual que la publishable key de Supabase). Hay un solo proyecto
   /// de RevenueCat para dev y prod; sandbox vs producción lo decide la build.
-  /// `null` en las plataformas sin compras (hoy Android): el proveedor de
-  /// suscripciones no configura el SDK y trata al usuario como sin suscripción.
-  static String? get revenueCatApiKey =>
-      Platform.isIOS ? 'appl_YoQxhzewKPNbsMSTdVAJeICZmpo' : null;
+  /// iOS y macOS comparten la misma llave: la app de Mac usa el mismo bundle ID
+  /// que la de iOS (compra universal) y RevenueCat no pide configuración extra
+  /// para ese caso (docs "Legacy Mac Apps"). `null` en las
+  /// plataformas sin compras (hoy Android): el proveedor de suscripciones no
+  /// configura el SDK y trata al usuario como sin suscripción.
+  static String? get revenueCatApiKey => switch (defaultTargetPlatform) {
+    TargetPlatform.iOS ||
+    TargetPlatform.macOS => 'appl_YoQxhzewKPNbsMSTdVAJeICZmpo',
+    _ => null,
+  };
 
   /// Páginas legales estables (ver capability `web-legal-pages`): se muestran
   /// en el paywall y en la ficha de la app en App Store Connect.
   static const String termsUrl = 'https://getreevo.co/terms';
   static const String privacyUrl = 'https://getreevo.co/privacy';
+
+  /// Página pública de soporte (capability `web-support-page`); la usa el menú
+  /// Ayuda de la app de macOS.
+  static const String supportUrl = 'https://getreevo.co/support';
 
   /// Página de Apple donde el usuario gestiona o cancela sus suscripciones.
   static const String manageSubscriptionsUrl =

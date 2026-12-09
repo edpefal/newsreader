@@ -15,6 +15,9 @@ class SummaryDetailScreen extends StatelessWidget {
   final ResolveSummaryArticles resolveSummaryArticles;
   final ResolveSummarySources resolveSummarySources;
 
+  /// Ver [SummaryDetailBody.articleBasePath].
+  final String articleBasePath;
+
   /// Ver [SummaryDetailBody.onOpened].
   final VoidCallback? onOpened;
 
@@ -23,6 +26,7 @@ class SummaryDetailScreen extends StatelessWidget {
     required this.summary,
     required this.resolveSummaryArticles,
     required this.resolveSummarySources,
+    required this.articleBasePath,
     this.onOpened,
   });
 
@@ -41,6 +45,7 @@ class SummaryDetailScreen extends StatelessWidget {
         summary: summary,
         resolveSummaryArticles: resolveSummaryArticles,
         resolveSummarySources: resolveSummarySources,
+        articleBasePath: articleBasePath,
         onOpened: onOpened,
         showDate: false,
       ),

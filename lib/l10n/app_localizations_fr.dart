@@ -725,4 +725,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get accountDeleteSubscriptionNotice =>
       'Supprimer ton compte n\'annule pas ton abonnement Apple. Annule-le dans les réglages de ton identifiant Apple pour ne plus être facturé.';
+
+  @override
+  String get desktopMenuSettings => 'Paramètres…';
+
+  @override
+  String get desktopMenuEdit => 'Édition';
+
+  @override
+  String get desktopMenuUndo => 'Annuler';
+
+  @override
+  String get desktopMenuRedo => 'Rétablir';
+
+  @override
+  String get desktopMenuCut => 'Couper';
+
+  @override
+  String get desktopMenuCopy => 'Copier';
+
+  @override
+  String get desktopMenuPaste => 'Coller';
+
+  @override
+  String get desktopMenuSelectAll => 'Tout sélectionner';
+
+  @override
+  String get desktopMenuView => 'Présentation';
+
+  @override
+  String get desktopMenuSync => 'Synchroniser';
+
+  @override
+  String get desktopMenuSearch => 'Rechercher';
+
+  @override
+  String get desktopMenuWindow => 'Fenêtre';
+
+  @override
+  String get desktopMenuHelp => 'Aide';
+
+  @override
+  String get desktopMenuSupport => 'Assistance Reevo';
 }

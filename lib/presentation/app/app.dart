@@ -5,12 +5,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:newsreader/core/auth/auth_client.dart';
 import 'package:newsreader/core/di/injection.dart';
+import 'package:newsreader/core/navigation/external_link_launcher.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
 import 'package:newsreader/features/archive/presentation/cubit/archive_cubit.dart';
 import 'package:newsreader/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:newsreader/features/inbox/presentation/cubit/inbox_cubit.dart';
 import 'package:newsreader/features/sources/presentation/cubit/sources_cubit.dart';
 import 'package:newsreader/features/summaries/presentation/cubit/summaries_cubit.dart';
+import 'package:newsreader/presentation/app/desktop_commands.dart';
+import 'package:newsreader/presentation/app/desktop_menu_bar.dart';
 import 'package:newsreader/presentation/app/router.dart';
 import 'package:newsreader/presentation/theme/app_theme.dart';
 import 'package:newsreader/presentation/theme/theme_cubit.dart';
@@ -22,6 +25,8 @@ class App extends StatefulWidget {
   final ArchiveCubit archiveCubit;
   final SourcesCubit sourcesCubit;
   final SummariesCubit summariesCubit;
+  final DesktopCommands desktopCommands;
+  final ExternalLinkLauncher externalLinkLauncher;
 
   const App({
     super.key,
@@ -31,6 +36,8 @@ class App extends StatefulWidget {
     required this.archiveCubit,
     required this.sourcesCubit,
     required this.summariesCubit,
+    required this.desktopCommands,
+    required this.externalLinkLauncher,
   });
 
   @override
@@ -40,12 +47,15 @@ class App extends StatefulWidget {
 class _AppState extends State<App> with WidgetsBindingObserver {
   StreamSubscription<bool>? _authSubscription;
   bool _wasSignedIn = false;
+  // Habilita o deshabilita los ítems propios de la barra de menús de macOS.
+  bool _isSignedIn = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _wasSignedIn = getIt<AuthClient>().isSignedIn;
+    _isSignedIn = _wasSignedIn;
     // `InboxCubit` es un singleton que no se reconstruye al navegar de
     // `/login` a `/` (el router solo redirige, ver GoRouter.redirect):
     // sin este listener, un login (primero o después de cerrar sesión)
@@ -59,6 +69,11 @@ class _AppState extends State<App> with WidgetsBindingObserver {
         widget.inboxCubit.syncAfterSignIn();
       }
       _wasSignedIn = isSignedIn;
+      // Solo si cambia: el stream también emite en cada refresh de token con la
+      // sesión ya activa, y no hay por qué reconstruir la app para eso.
+      if (mounted && _isSignedIn != isSignedIn) {
+        setState(() => _isSignedIn = isSignedIn);
+      }
     });
   }
 
@@ -101,6 +116,12 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             themeMode: themeMode,
             routerConfig: appRouter,
             debugShowCheckedModeBanner: false,
+            builder: (context, child) => DesktopMenuBar(
+              commands: widget.desktopCommands,
+              externalLinkLauncher: widget.externalLinkLauncher,
+              isSignedIn: _isSignedIn,
+              child: child ?? const SizedBox.shrink(),
+            ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             // Inglés primero: es el idioma por defecto al que cae la
             // resolución de locale de Flutter cuando el dispositivo usa un

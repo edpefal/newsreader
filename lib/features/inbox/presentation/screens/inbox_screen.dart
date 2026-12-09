@@ -10,6 +10,7 @@ import 'package:newsreader/core/widgets/date_separator.dart';
 import 'package:newsreader/core/widgets/no_search_results_state.dart';
 import 'package:newsreader/core/widgets/paper_texture.dart';
 import 'package:newsreader/features/inbox/presentation/cubit/inbox_cubit.dart';
+import 'package:newsreader/features/inbox/presentation/refresh_inbox.dart';
 import 'package:newsreader/features/inbox/presentation/widgets/article_inbox_tile.dart';
 import 'package:newsreader/features/inbox/presentation/widgets/inbox_summary_card.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
@@ -262,7 +263,7 @@ class _InboxViewState extends State<InboxView> {
         }
 
         return RefreshIndicator(
-          onRefresh: () => _onRefresh(context),
+          onRefresh: () => refreshInbox(context),
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
@@ -418,29 +419,6 @@ class _InboxViewState extends State<InboxView> {
       child: FadeTransition(
         opacity: animation,
         child: ArticleInboxTile(article: article),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-Future<void> _onRefresh(BuildContext context) async {
-  final l10n = AppLocalizations.of(context);
-  final result = await context.read<InboxCubit>().syncAndReload();
-  if (!context.mounted) return;
-  if (result.isNetworkError) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.inboxOfflineSyncMessage)));
-  } else if (result.failedSourceIds.isNotEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          l10n.inboxSourcesFailedToSync(result.failedSourceIds.length),
-        ),
       ),
     );
   }

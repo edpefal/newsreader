@@ -1,4 +1,6 @@
 > **Estado: backlog.** Se propone ahora para no perder el contexto, pero no se implementa hasta decidir subir a Flutter 3.47+ (ver design, D1 y D3). Mientras tanto el CI está fijado en Flutter 3.44.6.
+>
+> **Corrección 2026-12-06:** la deprecación llega en Flutter **3.50.0**, no en 3.47 (3.47.9 no marca `material.dart`). Donde este change dice 3.47, leer 3.50 o posterior. La subida a 3.47.9 y a iOS 15 va en `upgrade-flutter-to-3-47`.
 
 ## Why
 

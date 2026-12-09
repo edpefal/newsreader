@@ -104,6 +104,7 @@ import 'package:newsreader/features/settings/domain/usecases/restore_purchases.d
 import 'package:newsreader/features/sync/domain/usecases/clear_local_user_data.dart';
 import 'package:newsreader/features/sync/domain/usecases/sync_entitlement.dart';
 import 'package:newsreader/features/sync/domain/usecases/sync_user_data.dart';
+import 'package:newsreader/presentation/app/desktop_commands.dart';
 import 'package:newsreader/presentation/paywall/app_paywall_launcher.dart';
 import 'package:newsreader/presentation/theme/theme_cubit.dart';
 
@@ -126,6 +127,7 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<IdGenerator>(() => const UuidIdGenerator());
   getIt.registerLazySingleton<AppNavigator>(() => const GoRouterNavigator());
+  getIt.registerLazySingleton<DesktopCommands>(() => DesktopCommands());
   getIt.registerLazySingleton<ExternalLinkLauncher>(
     () => const UrlLauncherExternalLinkLauncher(),
   );
