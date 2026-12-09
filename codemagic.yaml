@@ -10,7 +10,8 @@ workflows:
         - appstore_credentials
       vars:
         BUNDLE_ID: "com.artlab.reevo"
-      flutter: stable
+      # Fijo, igual que `ci.yml`.
+      flutter: 3.47.9
       xcode: latest
       cocoapods: default
     triggering:
@@ -66,8 +67,8 @@ workflows:
       vars:
         BUNDLE_ID: "com.artlab.reevo"
       # Fijo, igual que `ci.yml`: con `stable` un Flutter nuevo puede romper el
-      # primer build de Mac por motivos ajenos (ver `migrate-to-material-ui-packages`).
-      flutter: 3.44.6
+      # build por motivos ajenos (ver `migrate-to-material-ui-packages`).
+      flutter: 3.47.9
       xcode: latest
       cocoapods: default
     triggering:
@@ -78,15 +79,22 @@ workflows:
 
       - name: Configurar firma de macOS (App Store Connect API)
         script: |
+          set -eo pipefail
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --platform MAC_OS \
             --type MAC_APP_STORE \
             --create
-          app-store-connect fetch-signing-files "$BUNDLE_ID" \
-            --platform MAC_OS \
-            --type MAC_INSTALLER_DISTRIBUTION \
-            --create
+          # El certificado del instalador no sale de `fetch-signing-files` (no
+          # lleva perfil): se descarga y, solo si la cuenta no tiene ninguno,
+          # se crea con la clave de `CERTIFICATE_PRIVATE_KEY`.
+          INSTALLER_CERTS=$(app-store-connect certificates list \
+            --type MAC_INSTALLER_DISTRIBUTION --save --json | \
+            python3 -c "import json,sys; print(len(json.load(sys.stdin)))")
+          if [ "$INSTALLER_CERTS" = "0" ]; then
+            app-store-connect certificates create \
+              --type MAC_INSTALLER_DISTRIBUTION --save
+          fi
           keychain add-certificates
           xcode-project use-profiles
 

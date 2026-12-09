@@ -16,12 +16,11 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          # Versión fija: con `stable` sin más, una Flutter nueva marcó como
-          # obsoleto `package:flutter/material.dart` (86 avisos) y rompió el CI
-          # de todos los PRs. Subirla es una decisión explícita, junto con la
-          # migración a `material_ui`.
+          # Versión fija, la misma que en `codemagic.yaml`: desde 3.50,
+          # `package:flutter/material.dart` está obsoleto y rompe el análisis.
+          # Pasar de 3.47 va junto con la migración a `material_ui`.
           channel: stable
-          flutter-version: 3.44.6
+          flutter-version: 3.47.9
 
       - run: flutter pub get
 

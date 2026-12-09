@@ -45,34 +45,42 @@
 - [x] 5.1 Verificado por el usuario en la Mac (build firmada de Debug, sandbox activo, backend dev): el login con Google entra al Inbox y trae sus fuentes
 - [x] 5.2 Verificado por el usuario en la Mac: el login con Apple funciona
 - [x] 5.3 Verificado por el usuario: el login con Google y con Apple en macOS abre la cuenta existente creada desde iOS, con sus fuentes, y no crea una nueva
-- [ ] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
-  - Estado 2026-12-06: verificado en la app (importar OPML dentro del sandbox, exportar y panel de compartir anclado); falta que el usuario lo dé por bueno.
-- [ ] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
-- [ ] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco; y que `Esc` cierra el detalle abierto tanto con la ventana ancha como angosta (el enganche del router no tiene test automático) y que un clic en una fila deja a `Esc` funcionando
-  - Estado 2026-12-06: comprobados `⌘A`/`⌘X`/`⌘V`/`⌘Z` en el buscador y `⌘C` en el lector (con `SelectionArea` solo en macOS) y en el artículo web (reenvío en `MainFlutterWindow`). Falta Edición > Copiar, `⌘X`/`⌘V`/`⌘A` en el artículo web y `Esc` (manual).
+- [x] 5.4 Verificar que importar un OPML y exportar datos funcionan con los diálogos del sistema dentro del sandbox, y que el panel de compartir aparece anclado a la ventana
+  - Estado 2026-12-08: hecho. El usuario lo confirmó en la app de TestFlight 1.12.0 (1).
+- [x] 5.5 Verificar que cerrar sesión y borrar la cuenta funcionan en macOS
+  - Estado 2026-12-08: hecho. El usuario cerró sesión y volvió a entrar, y borró una cuenta de prueba en la app de TestFlight; la cuenta principal quedó intacta.
+- [x] 5.6 Pedir al usuario que verifique en la Mac `⌘C`/`⌘V`/`⌘X`/`⌘Z` en un campo de texto, en el texto seleccionable del lector y dentro del artículo web (`WKWebView`), y que los ítems del menú Edición actúan sobre el foco; y que `Esc` cierra el detalle abierto tanto con la ventana ancha como angosta (el enganche del router no tiene test automático) y que un clic en una fila deja a `Esc` funcionando
+  - Estado 2026-12-08: hecho. El usuario probó en la app de TestFlight 1.12.0 (1): Esc en ventana ancha y angosta, Edición > Copiar en lector y vista web, y atajos en campo de texto y vista web.
 
 ## 6. Suscripciones en macOS
 
 - [x] 6.1 Confirmar en RevenueCat que la app Apple del proyecto cubre macOS con la misma llave pública: el proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`) y la documentación oficial dice que una app de Mac con el mismo bundle ID no necesita configuración especial (el tipo `mac_app_store` es para apps legacy). La confirmación final es la compra real de 6.3
-- [ ] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
+- [x] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
+  - Estado 2026-12-08: el grupo "Reevo Premium" tiene mensual y anual en `APPROVED`. Las suscripciones son de la app (compra universal), así que la versión de macOS las ofrece sin configuración propia; lo confirma la compra real en la Mac (6.3).
 - [ ] 6.3 Pedir al usuario que pruebe en la Mac, con cuenta sandbox, abrir el paywall, comprar mensual y anual, y restaurar compras; y que una suscripción activa de iOS se reconozca en macOS con la misma cuenta
+  - Estado 2026-12-08: en TestFlight, paywall con precios, compra mensual en la Mac (activa y genera resúmenes), la misma cuenta aparece activa en el iPhone (sentido Mac → iOS, no iOS → Mac) y restaurar compras sin error. Falta la compra anual.
 - [x] 6.4 Verificar que el paywall es diálogo desde 840dp y pantalla modal por debajo en la ventana de Mac
 
 ## 7. Distribución en Codemagic
 
 - [x] 7.1 Agregar a `codemagic.yaml` el workflow `macos-testflight` (disparo manual, `mac_mini_m2`, Flutter 3.44.6, `xcode: latest`) con los pasos de D11, incluida la verificación de que el binario conserva el App Sandbox; los flags del CLI de Codemagic se confirman en la primera corrida (7.3)
 - [x] 7.2 Agregar a `.github/workflows/codemagic-trigger.yml` el input `workflow` (`ios-testflight` por defecto, `macos-testflight`), validarlo antes de llamar a la API y pasar su valor como `workflowId`
-- [ ] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
-  - Estado 2026-12-06: dos corridas de `macos-testflight` fallidas. La 1ª por el target 10.15 (resuelto, 12.0). La 2ª porque el `lipo` de Xcode 27 admite una sola arquitectura en `-verify_arch` y Flutter 3.44.6 le pasa `arm64 x86_64`; reproducido en local con Xcode 27.2. Bloqueada hasta actualizar Flutter (change aparte).
-- [ ] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
-  - Estado 2026-12-06: sin builds de macOS en App Store Connect; depende de 7.3.
+- [x] 7.3 Pedir al usuario que cree en Codemagic el workflow de macOS si hace falta y que dispare la primera corrida; corregir los flags del CLI según el resultado real (D11)
+  - Estado 2026-12-07: hecho. El build `6b1773bfcce4cedc025ce6aa` pasó completo y subió a App Store Connect.
+- [x] 7.4 Confirmar que el build llega a TestFlight de macOS y que el binario es universal (`lipo -archs` sobre el ejecutable muestra `x86_64` y `arm64`)
+  - Estado 2026-12-08: hecho. App instalada desde TestFlight, 1.12.0 (1); ejecutable y frameworks con `x86_64 arm64`, sandbox activo.
 
 ## 8. Ficha de la Mac App Store (pasos manuales, uno a la vez)
 
-- [ ] 8.1 Agregar la plataforma macOS a la app existente en App Store Connect y crear la versión de macOS con el mismo número que iOS
-  - Estado 2026-12-06: en App Store Connect solo hay versiones de iOS.
-- [ ] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
+- [x] 8.1 Agregar la plataforma macOS a la app existente en App Store Connect y crear la versión de macOS con el mismo número que iOS
+  - Estado 2026-12-07: hecho. El usuario agregó la plataforma; versión 1.12.0 en `PREPARE_FOR_SUBMISSION`.
+- [x] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
+  - Estado 2026-12-08: escritas en la versión de macOS 1.12.0 la descripción (es, en, fr; con la corrección del plan gratuito y del resumen diario) y las notas de revisión (ruta por Ajustes → Get Premium, verificada en el código). Las novedades no se pueden editar en la primera versión de una plataforma. Capturas de Mac: 5 de 2880 × 1800 preparadas en `~/Desktop/reevo-mac-screenshots/` (Inbox/lectura, resumen con menciones, resumen diario, fuentes, leídos); falta subirlas (manual, la API de capturas no se usa desde el CLI).
+  - Estado 2026-12-08: hecho. Cinco capturas de 2880 × 1800 subidas y ordenadas en en-US (idioma principal; es-MX y fr-FR con sus propias capturas, capturadas con la app lanzada en ese idioma solo para la sesión y subidas por la API de App Store Connect porque arrastrarlas en la web no las tomó). Falta adjuntar el build 1 a la versión (8.3).
+- [x] 8.2b Quitar `get-task-allow` de la firma de Release de macOS: poner `CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO` en la configuración Release de `Runner`, generar el build 2 y comprobar con `codesign -d --entitlements` sobre la app instalada que ya no lo lleva (el `.pkg` del build 1 lo traía, firmado con Apple Distribution y el perfil de Mac App Store sin ese permiso)
+  - Estado 2026-12-08: hecho. Build 2 (1.12.0) instalado desde TestFlight: sin `get-task-allow`, sandbox activo, `x86_64 arm64`. Adjunto a la versión de macOS 1.12.0 en App Store Connect.
 - [ ] 8.3 Enviar la versión de macOS a revisión
+  - Estado 2026-12-08: enviada. Versión de macOS 1.12.0 (build 2) en `WAITING_FOR_REVIEW`, con publicación automática tras la aprobación. Pendiente la respuesta de Apple.
 
 ## 9. Cierre
 
