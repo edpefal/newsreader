@@ -77,6 +77,7 @@
 - [x] 8.2 Preparar capturas reales de Mac, descripción, palabras clave y notas de revisión (incluyendo cómo entrar con Apple y cómo restaurar compras)
   - Estado 2026-12-08: escritas en la versión de macOS 1.12.0 la descripción (es, en, fr; con la corrección del plan gratuito y del resumen diario) y las notas de revisión (ruta por Ajustes → Get Premium, verificada en el código). Las novedades no se pueden editar en la primera versión de una plataforma. Capturas de Mac: 5 de 2880 × 1800 preparadas en `~/Desktop/reevo-mac-screenshots/` (Inbox/lectura, resumen con menciones, resumen diario, fuentes, leídos); falta subirlas (manual, la API de capturas no se usa desde el CLI).
   - Estado 2026-12-08: hecho. Cinco capturas de 2880 × 1800 subidas y ordenadas en en-US (idioma principal; es-MX y fr-FR con sus propias capturas, capturadas con la app lanzada en ese idioma solo para la sesión y subidas por la API de App Store Connect porque arrastrarlas en la web no las tomó). Falta adjuntar el build 1 a la versión (8.3).
+- [ ] 8.2b Quitar `get-task-allow` de la firma de Release de macOS: poner `CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO` en la configuración Release de `Runner`, generar el build 2 y comprobar con `codesign -d --entitlements` sobre la app instalada que ya no lo lleva (el `.pkg` del build 1 lo traía, firmado con Apple Distribution y el perfil de Mac App Store sin ese permiso)
 - [ ] 8.3 Enviar la versión de macOS a revisión
 
 ## 9. Cierre
