@@ -12,7 +12,7 @@
 
 - [x] 3.1 Build de release de macOS (con `FLUTTER_XCODE_CODE_SIGNING_ALLOWED=NO`) y confirmar con `lipo -archs` que muestra `x86_64` y `arm64`
 - [ ] 3.2 Build de iOS sin firma y build de Android
-  - 2026-12-06: iOS compila. Android falla en `sentry_flutter` 8.14.2 ("Language version 1.6 is no longer supported" con Kotlin 2.2.20); falla igual con 3.44.6, así que es anterior a este change. Pendiente de que el usuario decida.
+  - 2026-12-06: iOS compila. Android falla en `sentry_flutter` 8.14.2 ("Language version 1.6 is no longer supported" con Kotlin 2.2.20); falla igual con 3.44.6, así que es anterior a este change. El usuario decidió resolverlo en el change `fix-android-build-sentry-kotlin` (2026-12-08); esta tarea se cierra allí.
 
 ## 4. CI/CD
 
