@@ -80,6 +80,7 @@
 - [x] 8.2b Quitar `get-task-allow` de la firma de Release de macOS: poner `CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO` en la configuración Release de `Runner`, generar el build 2 y comprobar con `codesign -d --entitlements` sobre la app instalada que ya no lo lleva (el `.pkg` del build 1 lo traía, firmado con Apple Distribution y el perfil de Mac App Store sin ese permiso)
   - Estado 2026-12-08: hecho. Build 2 (1.12.0) instalado desde TestFlight: sin `get-task-allow`, sandbox activo, `x86_64 arm64`. Adjunto a la versión de macOS 1.12.0 en App Store Connect.
 - [ ] 8.3 Enviar la versión de macOS a revisión
+  - Estado 2026-12-08: enviada. Versión de macOS 1.12.0 (build 2) en `WAITING_FOR_REVIEW`, con publicación automática tras la aprobación. Pendiente la respuesta de Apple.
 
 ## 9. Cierre
 
