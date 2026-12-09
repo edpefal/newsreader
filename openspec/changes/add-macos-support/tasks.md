@@ -55,7 +55,8 @@
 ## 6. Suscripciones en macOS
 
 - [x] 6.1 Confirmar en RevenueCat que la app Apple del proyecto cubre macOS con la misma llave pública: el proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`) y la documentación oficial dice que una app de Mac con el mismo bundle ID no necesita configuración especial (el tipo `mac_app_store` es para apps legacy). La confirmación final es la compra real de 6.3
-- [ ] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
+- [x] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
+  - Estado 2026-12-08: el grupo "Reevo Premium" tiene mensual y anual en `APPROVED`. Las suscripciones son de la app (compra universal), así que la versión de macOS las ofrece sin configuración propia; lo confirma la compra real en la Mac (6.3).
 - [ ] 6.3 Pedir al usuario que pruebe en la Mac, con cuenta sandbox, abrir el paywall, comprar mensual y anual, y restaurar compras; y que una suscripción activa de iOS se reconozca en macOS con la misma cuenta
   - Estado 2026-12-08: en TestFlight, paywall con precios, compra mensual en la Mac (activa y genera resúmenes), la misma cuenta aparece activa en el iPhone (sentido Mac → iOS, no iOS → Mac) y restaurar compras sin error. Falta la compra anual.
 - [x] 6.4 Verificar que el paywall es diálogo desde 840dp y pantalla modal por debajo en la ventana de Mac
