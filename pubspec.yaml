@@ -2,7 +2,7 @@ name: newsreader
 description: Reevo — centralize your RSS feeds and newsletters outside of email.
 publish_to: 'none'
 
-version: 1.12.0+13
+version: 1.12.1+13
 
 environment:
   sdk: ^3.8.1
