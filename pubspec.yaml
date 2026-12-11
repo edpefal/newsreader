@@ -2,7 +2,7 @@ name: newsreader
 description: Reevo — centralize your RSS feeds and newsletters outside of email.
 publish_to: 'none'
 
-version: 1.12.0+13
+version: 1.12.1+13
 
 environment:
   sdk: ^3.8.1
@@ -57,7 +57,7 @@ dependencies:
 
   # Suscripciones / paywall
   # Observabilidad
-  sentry_flutter: ^8.14.2
+  sentry_flutter: ^9.30.2
   posthog_flutter: ^5.51.0
 
   # Splash screen nativa: preserve()/remove() son APIs de runtime (no solo
@@ -74,7 +74,7 @@ dev_dependencies:
   hive_ce_generator: ^1.8.0
   build_runner: ^2.4.0
   flutter_launcher_icons: ^0.14.4
-  sentry: ^8.14.2
+  sentry: ^9.30.2
   webview_flutter_platform_interface: ^2.14.0
 
 flutter:
