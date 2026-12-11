@@ -15,4 +15,4 @@
 
 - [x] 3.1 Marcar la tarea 3.2 de `upgrade-flutter-to-3-47` con el resultado
 - [x] 3.2 El usuario prueba una build de TestFlight (iOS y Mac) y confirma que los errores siguen llegando a Sentry (2026-12-11: Mac 1.12.0+3 e iOS 1.12.1+28 abren y cargan el Inbox; `CloudSyncException` y un "App Hanging" nativo llegan a reevo-prod con `ipAddress` nulo, a diferencia de la build 2 con Sentry 8)
-- [ ] 3.3 Confirmar con el usuario que todo está verificado antes de archivar el change en el mismo PR final
+- [x] 3.3 Confirmar con el usuario que todo está verificado antes de archivar el change en el mismo PR final
