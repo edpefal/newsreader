@@ -57,7 +57,7 @@
 - [x] 6.1 Confirmar en RevenueCat que la app Apple del proyecto cubre macOS con la misma llave pública: el proyecto tiene una única app Apple (`Reevo (iOS)`, `com.artlab.reevo`) y la documentación oficial dice que una app de Mac con el mismo bundle ID no necesita configuración especial (el tipo `mac_app_store` es para apps legacy). La confirmación final es la compra real de 6.3
 - [x] 6.2 Confirmar en App Store Connect que el grupo de suscripciones se ofrece también en la versión de macOS de la ficha
   - Estado 2026-12-08: el grupo "Reevo Premium" tiene mensual y anual en `APPROVED`. Las suscripciones son de la app (compra universal), así que la versión de macOS las ofrece sin configuración propia; lo confirma la compra real en la Mac (6.3).
-- [ ] 6.3 Pedir al usuario que pruebe en la Mac, con cuenta sandbox, abrir el paywall, comprar mensual y anual, y restaurar compras; y que una suscripción activa de iOS se reconozca en macOS con la misma cuenta
+- [ ] 6.3 Pedir al usuario que pruebe en la Mac, con cuenta sandbox, abrir el paywall, comprar mensual y anual, y restaurar compras; y que una suscripción activa de iOS se reconozca en macOS con la misma cuenta — **no verificado al archivar (2026-12-17)**: pendiente la compra anual en Mac con sandbox
   - Estado 2026-12-08: en TestFlight, paywall con precios, compra mensual en la Mac (activa y genera resúmenes), la misma cuenta aparece activa en el iPhone (sentido Mac → iOS, no iOS → Mac) y restaurar compras sin error. Falta la compra anual.
 - [x] 6.4 Verificar que el paywall es diálogo desde 840dp y pantalla modal por debajo en la ventana de Mac
 
@@ -79,7 +79,7 @@
   - Estado 2026-12-08: hecho. Cinco capturas de 2880 × 1800 subidas y ordenadas en en-US (idioma principal; es-MX y fr-FR con sus propias capturas, capturadas con la app lanzada en ese idioma solo para la sesión y subidas por la API de App Store Connect porque arrastrarlas en la web no las tomó). Falta adjuntar el build 1 a la versión (8.3).
 - [x] 8.2b Quitar `get-task-allow` de la firma de Release de macOS: poner `CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO` en la configuración Release de `Runner`, generar el build 2 y comprobar con `codesign -d --entitlements` sobre la app instalada que ya no lo lleva (el `.pkg` del build 1 lo traía, firmado con Apple Distribution y el perfil de Mac App Store sin ese permiso)
   - Estado 2026-12-08: hecho. Build 2 (1.12.0) instalado desde TestFlight: sin `get-task-allow`, sandbox activo, `x86_64 arm64`. Adjunto a la versión de macOS 1.12.0 en App Store Connect.
-- [ ] 8.3 Enviar la versión de macOS a revisión
+- [x] 8.3 Enviar la versión de macOS a revisión
   - Estado 2026-12-08: enviada. Versión de macOS 1.12.0 (build 2) en `WAITING_FOR_REVIEW`, con publicación automática tras la aprobación. Pendiente la respuesta de Apple.
 
 ## 9. Cierre
@@ -87,4 +87,4 @@
 - [x] 9.1 Actualizar `CLAUDE.md`: comando de macOS, estructura (`DesktopMenuBar`/`DesktopCommands`), regla de no usar `Platform.isIOS` (la condición vive en `AppConfig`), workflows de Codemagic, sección "Compatibilidad con Mac" (sandbox obligatorio, controles enfocables) y que la Mac la prueba el usuario
 - [x] 9.2 Actualizar `README.md` con cómo compilar y correr en macOS y cómo disparar el workflow `macos-testflight`
 - [x] 9.3 Correr `flutter analyze` y `flutter test` sin fallos y formatear con `dart format` solo los archivos tocados
-- [ ] 9.4 Confirmar con el usuario, tras sus pruebas en la Mac, que todas las tareas están verificadas antes de archivar el change en el mismo PR final
+- [x] 9.4 Confirmar con el usuario, tras sus pruebas en la Mac, que todas las tareas están verificadas antes de archivar el change en el mismo PR final

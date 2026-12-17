@@ -1,9 +1,7 @@
 ## Purpose
 
 Define qué eventos de uso de producto captura el sistema (pantallas visitadas y acciones clave del usuario), cómo se asocian a un usuario sin exponer información personal, y qué queda explícitamente fuera de este tracking.
-
 ## Requirements
-
 ### Requirement: Captura de vistas de pantalla
 
 El sistema SHALL registrar un evento cuando el usuario navega a cualquiera de las rutas principales de la app (Inbox, Lector, Archivo, Favoritos, Fuentes, Agregar fuente), identificando qué pantalla fue visitada, sin requerir instrumentación manual en cada pantalla individual.
@@ -79,3 +77,19 @@ El sistema SHALL limitar el tracking de producto a los eventos definidos en este
 
 - **WHEN** el usuario navega al detalle de un resumen diario
 - **THEN** el sistema registra el `screen_view` de esa pantalla, y no un evento de producto adicional específico para esa vista, más allá del evento de la tarjeta si la navegación partió de ella
+
+### Requirement: Plataforma en los eventos
+El sistema SHALL incluir en todos los eventos de producto y de pantalla la plataforma en la que ocurren (`ios`, `macos` o `android`), sin incluir información de identificación personal, de modo que el uso se pueda segmentar por plataforma.
+
+#### Scenario: Evento desde macOS
+- **WHEN** se registra un evento de producto o un `screen_view` en la app de Mac
+- **THEN** el evento lleva la plataforma `macos`
+
+#### Scenario: Evento desde iOS
+- **WHEN** se registra un evento de producto o un `screen_view` en la app de iPhone o iPad
+- **THEN** el evento lleva la plataforma `ios`
+
+#### Scenario: La plataforma no identifica al usuario
+- **WHEN** se registra cualquier evento con la plataforma incluida
+- **THEN** el evento no contiene el correo ni ningún otro dato de identificación personal añadido por esta propiedad
+
