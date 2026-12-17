@@ -253,14 +253,21 @@ class _Plans extends StatelessWidget {
   }
 
   static String _legalText(AppLocalizations l10n, SubscriptionPlan plan) {
+    final isPlay = AppConfig.isGooglePlay;
     if (plan.freeTrialDays case final days?) {
-      return l10n.paywallLegalTrial(days, plan.priceString);
+      return isPlay
+          ? l10n.paywallLegalTrialPlay(days, plan.priceString)
+          : l10n.paywallLegalTrial(days, plan.priceString);
     }
     return switch (plan.type) {
-      SubscriptionPlanType.monthly => l10n.paywallLegalMonthly(
-        plan.priceString,
-      ),
-      SubscriptionPlanType.annual => l10n.paywallLegalAnnual(plan.priceString),
+      SubscriptionPlanType.monthly =>
+        isPlay
+            ? l10n.paywallLegalMonthlyPlay(plan.priceString)
+            : l10n.paywallLegalMonthly(plan.priceString),
+      SubscriptionPlanType.annual =>
+        isPlay
+            ? l10n.paywallLegalAnnualPlay(plan.priceString)
+            : l10n.paywallLegalAnnual(plan.priceString),
     };
   }
 }

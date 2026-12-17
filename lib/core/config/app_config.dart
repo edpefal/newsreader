@@ -82,7 +82,13 @@ class AppConfig {
   /// Ayuda de la app de macOS.
   static const String supportUrl = 'https://getreevo.co/support';
 
-  /// Página de Apple donde el usuario gestiona o cancela sus suscripciones.
-  static const String manageSubscriptionsUrl =
-      'https://apps.apple.com/account/subscriptions';
+  /// Página de la tienda donde el usuario gestiona o cancela sus
+  /// suscripciones: Google Play en Android, Apple en iOS y macOS.
+  static String get manageSubscriptionsUrl =>
+      defaultTargetPlatform == TargetPlatform.android
+      ? 'https://play.google.com/store/account/subscriptions'
+      : 'https://apps.apple.com/account/subscriptions';
+
+  /// `true` cuando la app corre en Android y las compras pasan por Google Play.
+  static bool get isGooglePlay => platformName == 'android';
 }

@@ -421,6 +421,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tu t\'es déjà connecté avec Apple ou Google ? Utilise la même méthode pour retrouver tes données.';
 
   @override
+  String get loginEmailLinkedAccountsHintAndroid =>
+      'Tu t\'es déjà connecté avec Google ? Utilise la même méthode pour retrouver tes données.';
+
+  @override
   String get loginSendCode => 'Envoyer le code';
 
   @override
@@ -632,6 +636,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Trop de demandes en ce moment. Réessaie plus tard ou connecte-toi avec Google ou Apple.';
 
   @override
+  String get errorTooManyAuthRequestsAndroid =>
+      'Trop de demandes en ce moment. Réessaie plus tard ou connecte-toi avec Google.';
+
+  @override
   String get errorInvalidEmail => 'Entre une adresse e-mail valide.';
 
   @override
@@ -691,13 +699,28 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String paywallLegalTrialPlay(int days, String price) {
+    return 'Après ton essai gratuit de $days jours, l\'abonnement se renouvelle automatiquement à $price par an, sauf si tu l\'annules au moins 24 heures avant la fin de l\'essai. Le paiement est prélevé sur ton compte Google Play. Tu peux annuler à tout moment dans les réglages des abonnements de Google Play.';
+  }
+
+  @override
   String paywallLegalMonthly(String price) {
     return 'L\'abonnement se renouvelle automatiquement à $price par mois, sauf si tu l\'annules au moins 24 heures avant la fin de la période en cours. Le paiement est prélevé sur ton compte Apple ID.';
   }
 
   @override
+  String paywallLegalMonthlyPlay(String price) {
+    return 'L\'abonnement se renouvelle automatiquement à $price par mois, sauf si tu l\'annules avant la fin de la période en cours. Le paiement est prélevé sur ton compte Google Play. Tu peux annuler à tout moment dans les réglages des abonnements de Google Play.';
+  }
+
+  @override
   String paywallLegalAnnual(String price) {
     return 'L\'abonnement se renouvelle automatiquement à $price par an, sauf si tu l\'annules au moins 24 heures avant la fin de la période en cours. Le paiement est prélevé sur ton compte Apple ID.';
+  }
+
+  @override
+  String paywallLegalAnnualPlay(String price) {
+    return 'L\'abonnement se renouvelle automatiquement à $price par an, sauf si tu l\'annules avant la fin de la période en cours. Le paiement est prélevé sur ton compte Google Play. Tu peux annuler à tout moment dans les réglages des abonnements de Google Play.';
   }
 
   @override
@@ -725,6 +748,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get accountDeleteSubscriptionNotice =>
       'Supprimer ton compte n\'annule pas ton abonnement Apple. Annule-le dans les réglages de ton identifiant Apple pour ne plus être facturé.';
+
+  @override
+  String get accountDeleteSubscriptionNoticePlay =>
+      'Supprimer ton compte n\'annule pas ton abonnement Google Play. Annule-le dans les réglages des abonnements de Google Play pour ne plus être facturé.';
 
   @override
   String get desktopMenuSettings => 'Paramètres…';

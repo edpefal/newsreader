@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide testWidgets;
 
 import 'package:newsreader/features/account/presentation/widgets/delete_account_dialog.dart';
 
+import '../../../support/platform_test_widgets.dart';
 import '../../../support/pump_localized_app.dart';
 
 Widget _buildSubject({
@@ -71,6 +72,27 @@ void main() {
           expect(find.text('Administrar suscripción'), findsOneWidget);
         },
       );
+
+      testWidgets('en Android el aviso habla de Google Play, no de Apple', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _buildSubject(
+            onConfirm: () {},
+            showSubscriptionNotice: true,
+            onManageSubscription: () {},
+          ),
+        );
+
+        expect(
+          find.textContaining(
+            'Eliminar tu cuenta no cancela tu suscripción de Google Play',
+          ),
+          findsOneWidget,
+        );
+        expect(find.textContaining('Apple'), findsNothing);
+        expect(find.text('Administrar suscripción'), findsOneWidget);
+      }, platform: TargetPlatform.android);
 
       testWidgets('un usuario sin suscripción no ve ninguna mención', (
         tester,

@@ -14,6 +14,7 @@ on:
         options:
           - ios-testflight
           - macos-testflight
+          - android-play
         default: ios-testflight
 
 jobs:
@@ -30,9 +31,9 @@ jobs:
           # `choice` ya limita los valores desde la UI, pero no protege una
           # llamada directa a la API: se valida antes de tocar Codemagic.
           case "${CODEMAGIC_WORKFLOW_ID}" in
-            ios-testflight|macos-testflight) ;;
+            ios-testflight|macos-testflight|android-play) ;;
             *)
-              echo "::error::Workflow inválido '${CODEMAGIC_WORKFLOW_ID}': usar ios-testflight o macos-testflight."
+              echo "::error::Workflow inválido '${CODEMAGIC_WORKFLOW_ID}': usar ios-testflight, macos-testflight o android-play."
               exit 1
               ;;
           esac

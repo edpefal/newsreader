@@ -421,6 +421,10 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Entraste antes con Apple o Google? Usa ese mismo método para ver tus datos.';
 
   @override
+  String get loginEmailLinkedAccountsHintAndroid =>
+      '¿Entraste antes con Google? Usa ese mismo método para ver tus datos.';
+
+  @override
   String get loginSendCode => 'Enviar código';
 
   @override
@@ -628,6 +632,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hay demasiadas solicitudes en este momento. Intenta más tarde o entra con Google o Apple.';
 
   @override
+  String get errorTooManyAuthRequestsAndroid =>
+      'Hay demasiadas solicitudes en este momento. Intenta más tarde o entra con Google.';
+
+  @override
   String get errorInvalidEmail => 'Ingresa un correo válido.';
 
   @override
@@ -687,13 +695,28 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String paywallLegalTrialPlay(int days, String price) {
+    return 'Después de tu prueba gratis de $days días, la suscripción se renueva automáticamente a $price al año, salvo que la canceles al menos 24 horas antes de que termine la prueba. El cobro se carga a tu cuenta de Google Play. Puedes cancelar cuando quieras en los ajustes de suscripciones de Google Play.';
+  }
+
+  @override
   String paywallLegalMonthly(String price) {
     return 'La suscripción se renueva automáticamente a $price al mes, salvo que la canceles al menos 24 horas antes de que termine el periodo actual. El cobro se carga a tu cuenta de Apple ID.';
   }
 
   @override
+  String paywallLegalMonthlyPlay(String price) {
+    return 'La suscripción se renueva automáticamente a $price al mes, salvo que la canceles antes de que termine el periodo actual. El cobro se carga a tu cuenta de Google Play. Puedes cancelar cuando quieras en los ajustes de suscripciones de Google Play.';
+  }
+
+  @override
   String paywallLegalAnnual(String price) {
     return 'La suscripción se renueva automáticamente a $price al año, salvo que la canceles al menos 24 horas antes de que termine el periodo actual. El cobro se carga a tu cuenta de Apple ID.';
+  }
+
+  @override
+  String paywallLegalAnnualPlay(String price) {
+    return 'La suscripción se renueva automáticamente a $price al año, salvo que la canceles antes de que termine el periodo actual. El cobro se carga a tu cuenta de Google Play. Puedes cancelar cuando quieras en los ajustes de suscripciones de Google Play.';
   }
 
   @override
@@ -721,6 +744,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get accountDeleteSubscriptionNotice =>
       'Eliminar tu cuenta no cancela tu suscripción de Apple. Cancélala desde los ajustes de tu Apple ID para que no se te siga cobrando.';
+
+  @override
+  String get accountDeleteSubscriptionNoticePlay =>
+      'Eliminar tu cuenta no cancela tu suscripción de Google Play. Cancélala desde los ajustes de suscripciones de Google Play para que no se te siga cobrando.';
 
   @override
   String get desktopMenuSettings => 'Ajustes…';

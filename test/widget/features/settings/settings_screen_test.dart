@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide testWidgets;
 import 'package:hive_ce/hive.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -23,6 +23,7 @@ import 'package:newsreader/features/sync/domain/usecases/sync_user_data.dart';
 import 'package:newsreader/presentation/theme/app_theme.dart';
 import 'package:newsreader/presentation/theme/theme_cubit.dart';
 
+import '../../../support/platform_test_widgets.dart';
 import '../../../support/pump_localized_app.dart';
 
 class MockExportUserData extends Mock implements ExportUserData {}
@@ -430,6 +431,32 @@ void main() {
         () => externalLinkLauncher.open(AppConfig.manageSubscriptionsUrl),
       ).called(1);
     });
+
+    testWidgets('en Android "Administrar suscripción" abre Google Play', (
+      tester,
+    ) async {
+      when(() => subscriptionStatusProvider.isSubscribed).thenReturn(true);
+
+      await tester.pumpWidget(
+        _buildSubject(
+          exportUserData: exportUserData,
+          deleteAccount: deleteAccount,
+          clearLocalUserData: clearLocalUserData,
+          syncUserData: syncUserData,
+          authClient: authClient,
+          subscriptionStatusProvider: subscriptionStatusProvider,
+          externalLinkLauncher: externalLinkLauncher,
+        ),
+      );
+      await tester.tap(find.text('Administrar suscripción'));
+      await tester.pumpAndSettle();
+
+      verify(
+        () => externalLinkLauncher.open(
+          'https://play.google.com/store/account/subscriptions',
+        ),
+      ).called(1);
+    }, platform: TargetPlatform.android);
 
     testWidgets('restaurar compras con una suscripción vigente lo confirma', (
       tester,

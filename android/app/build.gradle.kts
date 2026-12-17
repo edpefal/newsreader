@@ -14,6 +14,15 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+// Firma de release. Local: `android/key.properties` (fuera de git). Codemagic:
+// el keystore subido como secreto expone CM_KEYSTORE_PATH, CM_KEYSTORE_PASSWORD,
+// CM_KEY_ALIAS y CM_KEY_PASSWORD. Ver openspec/changes/add-android-release.
+val ciKeystorePath: String? = System.getenv("CM_KEYSTORE_PATH")
+val hasKeyProperties = keystorePropertiesFile.exists()
+val hasCiKeystore = !ciKeystorePath.isNullOrEmpty()
+val hasReleaseKey = hasKeyProperties || hasCiKeystore
+val isCi = System.getenv("CI") == "true" || System.getenv("CM_BUILD_ID") != null
+
 android {
     namespace = "com.artlab.reevo"
     compileSdk = flutter.compileSdkVersion
@@ -44,7 +53,12 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
+            if (hasCiKeystore) {
+                keyAlias = System.getenv("CM_KEY_ALIAS")
+                keyPassword = System.getenv("CM_KEY_PASSWORD")
+                storeFile = file(ciKeystorePath!!)
+                storePassword = System.getenv("CM_KEYSTORE_PASSWORD")
+            } else if (hasKeyProperties) {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
                 storeFile = file(keystoreProperties["storeFile"] as String)
@@ -55,10 +69,12 @@ android {
 
     buildTypes {
         release {
-            // Firma con el keystore de release (android/key.properties, fuera
-            // de git) si existe; si no (ej. CI sin el archivo), cae al
-            // signing de debug para que `flutter run --release` no rompa.
-            signingConfig = if (keystorePropertiesFile.exists()) {
+            // Firma con la upload key (keystore de Codemagic o
+            // android/key.properties, fuera de git). Sin clave, en local cae al
+            // signing de debug para que `flutter run --release` no rompa; en
+            // CI el build falla (ver el chequeo al final del archivo) para no
+            // producir un bundle que Play rechazaría.
+            signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
@@ -69,4 +85,18 @@ android {
 
 flutter {
     source = "../.."
+}
+
+// En CI un release sin la upload key no debe caer a la firma de debug: se corta
+// antes de compilar con un mensaje claro.
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any {
+        it.name.matches(Regex("(assemble|bundle|package)Release"))
+    }
+    if (isCi && buildsRelease && !hasReleaseKey) {
+        throw GradleException(
+            "Falta la upload key: define CM_KEYSTORE_PATH, CM_KEYSTORE_PASSWORD, " +
+                "CM_KEY_ALIAS y CM_KEY_PASSWORD (keystore de Codemagic) o android/key.properties."
+        )
+    }
 }

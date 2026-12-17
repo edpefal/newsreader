@@ -10,25 +10,25 @@
 
 ## 2. Login en Android
 
-- [ ] 2.1 Ocultar "Continuar con Apple" en Android en `login_options_view.dart`, según `AppConfig.platformName`, dejando iOS y macOS sin cambios
-- [ ] 2.2 Crear variantes por plataforma de `errorTooManyAuthRequests` y `loginEmailLinkedAccountsHint` que no mencionen Apple en Android, en `app_en.arb`, `app_es.arb` (neutro, tuteo) y `app_fr.arb`, y correr `flutter gen-l10n`
-- [ ] 2.3 Tests de widget: Android no muestra el botón de Apple; iOS y macOS sí; los avisos usan la variante de cada plataforma
+- [x] 2.1 Ocultar "Continuar con Apple" en Android en `login_options_view.dart`, según `AppConfig.platformName`, dejando iOS y macOS sin cambios
+- [x] 2.2 Crear variantes por plataforma de `errorTooManyAuthRequests` y `loginEmailLinkedAccountsHint` que no mencionen Apple en Android, en `app_en.arb`, `app_es.arb` (neutro, tuteo) y `app_fr.arb`, y correr `flutter gen-l10n`
+- [x] 2.3 Tests de widget: Android no muestra el botón de Apple; iOS y macOS sí; los avisos usan la variante de cada plataforma
 - [ ] 2.4 Verificar el login con Google en un build de producción firmado con la upload key instalado en un dispositivo Android
 
 ## 3. Compras en Android
 
 - [ ] 3.1 En `AppConfig.revenueCatApiKey`, devolver la llave `goog_…` para `TargetPlatform.android` y actualizar los comentarios que dicen que Android no tiene compras
-- [ ] 3.2 Convertir `manageSubscriptionsUrl` en un valor por plataforma (Android: `https://play.google.com/store/account/subscriptions`) y usarlo en Ajustes y en `DeleteAccountDialog`
-- [ ] 3.3 Crear las variantes de Google Play de `paywallLegalTrial`, `paywallLegalMonthly`, `paywallLegalAnnual` y `accountDeleteSubscriptionNotice` en `app_en.arb`, `app_es.arb` y `app_fr.arb`, elegirlas por `AppConfig.platformName` y correr `flutter gen-l10n`; revisar a mano que el español no tenga voseo
+- [x] 3.2 Convertir `manageSubscriptionsUrl` en un valor por plataforma (Android: `https://play.google.com/store/account/subscriptions`) y usarlo en Ajustes y en `DeleteAccountDialog`
+- [x] 3.3 Crear las variantes de Google Play de `paywallLegalTrial`, `paywallLegalMonthly`, `paywallLegalAnnual` y `accountDeleteSubscriptionNotice` en `app_en.arb`, `app_es.arb` y `app_fr.arb`, elegirlas por `AppConfig.platformName` y correr `flutter gen-l10n`; revisar a mano que el español no tenga voseo
 - [ ] 3.4 Actualizar los tests existentes del proveedor de suscripciones y del paywall que asumen "sin compras" en Android, y agregar tests para la llave por plataforma, la URL de gestión y los textos de Play
-- [ ] 3.5 Revisar que el paywall (modal bajo 840dp, diálogo desde 840dp) y Ajustes se vean bien en teléfono y tableta Android, razonando sobre el ancho adaptativo
-- [ ] 3.6 Confirmar que `revenuecat-webhook`, `sync-entitlement` y `delete-account` funcionan con un cliente de Android: revisar el código y correr `(cd supabase/functions/<nombre> && deno test --allow-env)`
+- [x] 3.5 Revisar que el paywall (modal bajo 840dp, diálogo desde 840dp) y Ajustes se vean bien en teléfono y tableta Android, razonando sobre el ancho adaptativo
+- [x] 3.6 Confirmar que `revenuecat-webhook`, `sync-entitlement` y `delete-account` funcionan con un cliente de Android: revisar el código y correr `(cd supabase/functions/<nombre> && deno test --allow-env)`
 
 ## 4. Build y publicación
 
-- [ ] 4.1 En `android/app/build.gradle.kts`, leer la firma de las variables de entorno de Codemagic además de `key.properties`, y hacer que el build release de CI falle si no hay clave en vez de usar la firma de debug
-- [ ] 4.2 Agregar a `codemagic.yaml` el workflow `android-play` (disparo manual, Flutter fijo, `APP_ENV=prod`, `versionCode` = último de Play + 1, AAB firmado, publicación en la pista de pruebas internas)
-- [ ] 4.3 En `.github/workflows/codemagic-trigger.yml`, agregar `android-play` al `choice` y a la validación previa a la llamada a la API de Codemagic
+- [x] 4.1 En `android/app/build.gradle.kts`, leer la firma de las variables de entorno de Codemagic además de `key.properties`, y hacer que el build release de CI falle si no hay clave en vez de usar la firma de debug
+- [x] 4.2 Agregar a `codemagic.yaml` el workflow `android-play` (disparo manual, Flutter fijo, `APP_ENV=prod`, `versionCode` = último de Play + 1, AAB firmado, publicación en la pista de pruebas internas)
+- [x] 4.3 En `.github/workflows/codemagic-trigger.yml`, agregar `android-play` al `choice` y a la validación previa a la llamada a la API de Codemagic
 - [ ] 4.4 Disparar `android-play` desde `main` y comprobar que el bundle llega a la pista interna con el `versionCode` esperado
 
 ## 5. Ficha y cumplimiento de Google Play
