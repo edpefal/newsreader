@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io' show SocketException;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:newsreader/core/auth/auth_client.dart';
@@ -51,8 +54,28 @@ void handleAuthStateChange(
   }
 }
 
+/// Maneja un error emitido por `authClient.authStateChanges`. Un fallo de red
+/// al refrescar la sesión se ignora (el SDK de autenticación reintenta solo);
+/// cualquier otro error se reporta como error normal, no como fatal, en vez
+/// de escapar como excepción de zona sin manejar.
+void handleAuthStateError(
+  Object error,
+  StackTrace stackTrace,
+  TelemetryClient observabilityClient,
+) {
+  final isNetworkError =
+      error is AuthRetryableFetchException ||
+      error is SocketException ||
+      error is http.ClientException;
+  if (isNetworkError) return;
+  observabilityClient.captureException(error, stackTrace);
+}
+
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  // Las fuentes van empaquetadas en `google_fonts/`: sin esto, un peso que
+  // falte se descargaría en ejecución (y fallaría sin red).
+  GoogleFonts.config.allowRuntimeFetching = false;
   // Mantiene la splash nativa visible más allá del primer frame -- se quita
   // explícitamente en el postFrameCallback de más abajo, una vez que el
   // primer frame ya se pintó con datos locales, en vez de depender del
@@ -87,16 +110,18 @@ void main() async {
     dsn: AppConfig.sentryDsn,
     isProd: AppConfig.isProd,
     appRunner: () {
-      runApp(App(
-        themeCubit: getIt(),
-        inboxCubit: getIt(),
-        favoritesCubit: getIt(),
-        archiveCubit: getIt(),
-        sourcesCubit: getIt(),
-        summariesCubit: getIt(),
-        desktopCommands: getIt(),
-        externalLinkLauncher: getIt(),
-      ));
+      runApp(
+        App(
+          themeCubit: getIt(),
+          inboxCubit: getIt(),
+          favoritesCubit: getIt(),
+          archiveCubit: getIt(),
+          sourcesCubit: getIt(),
+          summariesCubit: getIt(),
+          desktopCommands: getIt(),
+          externalLinkLauncher: getIt(),
+        ),
+      );
       // Recién acá, con el primer frame ya encolado, se libera la splash
       // nativa -- `addPostFrameCallback` garantiza que ese frame ya se
       // renderizó antes de removerla, evitando el parpadeo de volver a la
@@ -123,13 +148,9 @@ Future<void> _initHive() async {
   await Hive.openBox<ArticleModel>(AppConstants.hiveArticlesBox);
   await Hive.openBox<dynamic>(AppConstants.hiveSettingsBox);
   await Hive.openBox<DailySummaryModel>(AppConstants.hiveSummariesBox);
-  await Hive.openBox<ArticleSummaryModel>(
-    AppConstants.hiveArticleSummariesBox,
-  );
+  await Hive.openBox<ArticleSummaryModel>(AppConstants.hiveArticleSummariesBox);
   await Hive.openBox<AiUsageDailyModel>(AppConstants.hiveAiUsageBox);
-  await Hive.openBox<UserPreferencesModel>(
-    AppConstants.hiveUserPreferencesBox,
-  );
+  await Hive.openBox<UserPreferencesModel>(AppConstants.hiveUserPreferencesBox);
 }
 
 Future<void> _initSupabase() async {
@@ -170,14 +191,19 @@ Future<void> _runDeferredStartupWork() async {
       await subscriptionStatusProvider.identify(authClient.currentUserId!);
       observabilityClient.setUserId(authClient.currentUserId);
     }
-    authClient.authStateChanges.listen((isSignedIn) {
-      handleAuthStateChange(
-        isSignedIn,
-        authClient.currentUserId,
-        subscriptionStatusProvider,
-        observabilityClient,
-      );
-    });
+    authClient.authStateChanges.listen(
+      (isSignedIn) {
+        handleAuthStateChange(
+          isSignedIn,
+          authClient.currentUserId,
+          subscriptionStatusProvider,
+          observabilityClient,
+        );
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        handleAuthStateError(error, stackTrace, observabilityClient);
+      },
+    );
 
     // One-time migration: remove auto-archived articles from previous behavior
     await getIt<MigrateArchivedArticles>().execute();
