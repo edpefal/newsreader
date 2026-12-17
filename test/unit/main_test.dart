@@ -1,5 +1,8 @@
+import 'dart:io' show SocketException;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:newsreader/core/observability/telemetry_client.dart';
 import 'package:newsreader/core/subscription/subscription_status_provider.dart';
@@ -75,5 +78,37 @@ void main() {
     );
 
     verify(() => mockTelemetryClient.setUserId(null)).called(1);
+  });
+
+  group('handleAuthStateError', () {
+    setUp(() {
+      registerFallbackValue(StackTrace.empty);
+    });
+
+    test('ignora un fallo de red al refrescar la sesión', () {
+      handleAuthStateError(
+        AuthRetryableFetchException(message: 'offline'),
+        StackTrace.current,
+        mockTelemetryClient,
+      );
+      handleAuthStateError(
+        const SocketException('offline'),
+        StackTrace.current,
+        mockTelemetryClient,
+      );
+
+      verifyNever(() => mockTelemetryClient.captureException(any(), any()));
+    });
+
+    test('reporta cualquier otro error', () {
+      final error = StateError('inesperado');
+      final stackTrace = StackTrace.current;
+
+      handleAuthStateError(error, stackTrace, mockTelemetryClient);
+
+      verify(
+        () => mockTelemetryClient.captureException(error, stackTrace),
+      ).called(1);
+    });
   });
 }
