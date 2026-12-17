@@ -90,6 +90,7 @@ flutter:
     - assets/reevo_logo.png
     - assets/reevo_logo_splash_light.png
     - assets/reevo_logo_splash_dark.png
+    - google_fonts/
 
 flutter_launcher_icons:
   android: true
