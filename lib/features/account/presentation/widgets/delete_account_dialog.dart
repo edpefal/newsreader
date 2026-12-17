@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:newsreader/core/config/app_config.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
 
 class DeleteAccountDialog extends StatelessWidget {
@@ -32,7 +33,11 @@ class DeleteAccountDialog extends StatelessWidget {
               children: [
                 Text(l10n.accountDeleteDialogBody),
                 const SizedBox(height: 16),
-                Text(l10n.accountDeleteSubscriptionNotice),
+                Text(
+                  AppConfig.isGooglePlay
+                      ? l10n.accountDeleteSubscriptionNoticePlay
+                      : l10n.accountDeleteSubscriptionNotice,
+                ),
                 if (onManageSubscription != null)
                   Align(
                     alignment: Alignment.centerLeft,

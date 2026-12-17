@@ -688,6 +688,12 @@ abstract class AppLocalizations {
   /// **'Signed in before with Apple or Google? Use that same method to see your data.'**
   String get loginEmailLinkedAccountsHint;
 
+  /// No description provided for @loginEmailLinkedAccountsHintAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in before with Google? Use that same method to see your data.'**
+  String get loginEmailLinkedAccountsHintAndroid;
+
   /// No description provided for @loginSendCode.
   ///
   /// In en, this message translates to:
@@ -1054,6 +1060,12 @@ abstract class AppLocalizations {
   /// **'Too many requests right now. Try again later or sign in with Google or Apple.'**
   String get errorTooManyAuthRequests;
 
+  /// No description provided for @errorTooManyAuthRequestsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests right now. Try again later or sign in with Google.'**
+  String get errorTooManyAuthRequestsAndroid;
+
   /// No description provided for @errorInvalidEmail.
   ///
   /// In en, this message translates to:
@@ -1126,17 +1138,35 @@ abstract class AppLocalizations {
   /// **'After your {days}-day free trial, the subscription renews automatically at {price} per year unless you cancel at least 24 hours before the trial ends. Payment is charged to your Apple ID account.'**
   String paywallLegalTrial(int days, String price);
 
+  /// No description provided for @paywallLegalTrialPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'After your {days}-day free trial, the subscription renews automatically at {price} per year unless you cancel at least 24 hours before the trial ends. Payment is charged to your Google Play account. You can cancel anytime in your Google Play subscription settings.'**
+  String paywallLegalTrialPlay(int days, String price);
+
   /// No description provided for @paywallLegalMonthly.
   ///
   /// In en, this message translates to:
   /// **'The subscription renews automatically at {price} per month unless you cancel at least 24 hours before the end of the current period. Payment is charged to your Apple ID account.'**
   String paywallLegalMonthly(String price);
 
+  /// No description provided for @paywallLegalMonthlyPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription renews automatically at {price} per month unless you cancel before the end of the current period. Payment is charged to your Google Play account. You can cancel anytime in your Google Play subscription settings.'**
+  String paywallLegalMonthlyPlay(String price);
+
   /// No description provided for @paywallLegalAnnual.
   ///
   /// In en, this message translates to:
   /// **'The subscription renews automatically at {price} per year unless you cancel at least 24 hours before the end of the current period. Payment is charged to your Apple ID account.'**
   String paywallLegalAnnual(String price);
+
+  /// No description provided for @paywallLegalAnnualPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription renews automatically at {price} per year unless you cancel before the end of the current period. Payment is charged to your Google Play account. You can cancel anytime in your Google Play subscription settings.'**
+  String paywallLegalAnnualPlay(String price);
 
   /// No description provided for @paywallTermsLink.
   ///
@@ -1185,6 +1215,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleting your account doesn\'t cancel your Apple subscription. Cancel it in your Apple ID settings so you aren\'t charged again.'**
   String get accountDeleteSubscriptionNotice;
+
+  /// No description provided for @accountDeleteSubscriptionNoticePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account doesn\'t cancel your Google Play subscription. Cancel it in your Google Play subscription settings so you aren\'t charged again.'**
+  String get accountDeleteSubscriptionNoticePlay;
 
   /// No description provided for @desktopMenuSettings.
   ///

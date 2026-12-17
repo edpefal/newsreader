@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide testWidgets;
 import 'package:mocktail/mocktail.dart';
 
 import 'package:newsreader/core/errors/app_error_code.dart';
@@ -9,6 +9,7 @@ import 'package:newsreader/features/auth/presentation/cubit/email_login_availabi
 import 'package:newsreader/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:newsreader/features/auth/presentation/screens/login_screen.dart';
 
+import '../../../support/platform_test_widgets.dart';
 import '../../../support/pump_localized_app.dart';
 
 class MockLoginCubit extends MockCubit<LoginState> implements LoginCubit {}
@@ -63,6 +64,22 @@ void main() {
       expect(find.text('Continuar con Google'), findsOneWidget);
       expect(find.text('Continuar con Apple'), findsOneWidget);
     });
+
+    testWidgets('en Android no muestra el botón de Apple', (tester) async {
+      await tester.pumpWidget(_buildSubject(cubit));
+
+      expect(find.text('Continuar con Google'), findsOneWidget);
+      expect(find.text('Continuar con Apple'), findsNothing);
+    }, platform: TargetPlatform.android);
+
+    testWidgets('en macOS muestra los botones de Google y Apple', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_buildSubject(cubit));
+
+      expect(find.text('Continuar con Google'), findsOneWidget);
+      expect(find.text('Continuar con Apple'), findsOneWidget);
+    }, platform: TargetPlatform.macOS);
 
     testWidgets(
       'limita el ancho de los botones en pantallas anchas en vez de estirarlos',
@@ -147,6 +164,13 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets('en Android el aviso solo nombra a Google', (tester) async {
+      await tester.pumpWidget(_buildSubject(cubit));
+
+      expect(find.textContaining('Entraste antes con Google'), findsOneWidget);
+      expect(find.textContaining('Apple'), findsNothing);
+    }, platform: TargetPlatform.android);
 
     testWidgets('muestra el aviso para quien entró con Apple o Google', (
       tester,

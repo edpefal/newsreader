@@ -150,3 +150,65 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
+
+  # Build de Android (Google Play) de disparo manual: AAB firmado con la upload
+  # key, versionCode = último de Play + 1, publicado en la pista de pruebas
+  # internas (nunca en producción). Ver openspec/changes/add-android-release.
+  android-play:
+    name: Android Google Play
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      groups:
+        # Contiene GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (JSON de la cuenta de
+        # servicio de Play con permiso para publicar).
+        - google_play
+      # Keystore de subida subido a Codemagic (Teams > Code signing
+      # identities > Android keystores) con la referencia `reevo_upload_keystore`;
+      # inyecta CM_KEYSTORE_PATH, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS y CM_KEY_PASSWORD.
+      android_signing:
+        - reevo_upload_keystore
+      vars:
+        PACKAGE_NAME: "com.artlab.reevo"
+        # versionCode de la primera subida, cuando Play aún no tiene ningún build.
+        INITIAL_VERSION_CODE: "1"
+      # Fijo, igual que `ci.yml`.
+      flutter: 3.47.9
+    triggering:
+      events: []
+    scripts:
+      - name: Instalar dependencias de Flutter
+        script: flutter pub get
+
+      - name: Resolver siguiente versionCode desde Google Play
+        script: |
+          # `get-latest-build-number` devuelve el mayor versionCode de las
+          # pistas; sin builds previos no devuelve nada y se usa el inicial.
+          LATEST_VERSION_CODE=$(google-play get-latest-build-number \
+            --package-name "$PACKAGE_NAME" 2>/dev/null || true)
+          if [ -z "$LATEST_VERSION_CODE" ] || [ "$LATEST_VERSION_CODE" = "None" ]; then
+            NEXT_BUILD_NUMBER=$INITIAL_VERSION_CODE
+          else
+            NEXT_BUILD_NUMBER=$((LATEST_VERSION_CODE + 1))
+          fi
+          echo "NEXT_BUILD_NUMBER=$NEXT_BUILD_NUMBER" >> $CM_ENV
+
+      - name: Compilar bundle de producción
+        script: |
+          # `build.gradle.kts` falla si falta la upload key.
+          flutter build appbundle --release \
+            --dart-define=APP_ENV=prod \
+            --build-number=$NEXT_BUILD_NUMBER
+
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/mapping/release/mapping.txt
+
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        # Mientras la app esté en borrador en Play Console, la API solo
+        # acepta drafts; se podrá quitar cuando haya una versión publicada.
+        submit_as_draft: true
+

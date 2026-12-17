@@ -49,4 +49,26 @@ void main() {
       expect(AppConfig.revenueCatApiKey, isNull);
     });
   });
+
+  group('manageSubscriptionsUrl', () {
+    test('es la de Apple en iOS y macOS', () {
+      for (final platform in [TargetPlatform.iOS, TargetPlatform.macOS]) {
+        debugDefaultTargetPlatformOverride = platform;
+
+        expect(
+          AppConfig.manageSubscriptionsUrl,
+          'https://apps.apple.com/account/subscriptions',
+        );
+      }
+    });
+
+    test('es la de Google Play en Android', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+
+      expect(
+        AppConfig.manageSubscriptionsUrl,
+        'https://play.google.com/store/account/subscriptions',
+      );
+    });
+  });
 }

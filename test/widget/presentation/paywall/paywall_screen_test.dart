@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide testWidgets;
 import 'package:mocktail/mocktail.dart';
 
 import 'package:newsreader/core/config/app_config.dart';
@@ -14,6 +14,7 @@ import 'package:newsreader/presentation/paywall/paywall_screen.dart';
 import 'package:newsreader/presentation/paywall/widgets/plan_option_card.dart';
 import 'package:newsreader/presentation/theme/app_theme.dart';
 
+import '../../../support/platform_test_widgets.dart';
 import '../../../support/pump_localized_app.dart';
 
 class MockPaywallCubit extends MockCubit<PaywallState>
@@ -193,6 +194,22 @@ void main() {
       expect(find.text('Términos de servicio'), findsOneWidget);
       expect(find.text('Política de privacidad'), findsOneWidget);
       expect(find.text('Restaurar compras'), findsOneWidget);
+    });
+
+    testWidgets('en Android el aviso legal habla de Google Play, no de Apple', (
+      tester,
+    ) async {
+      await pumpPaywall(tester, _ready(selected: r'$rc_monthly'));
+
+      expect(find.textContaining('cuenta de Google Play'), findsOneWidget);
+      expect(find.textContaining('Apple'), findsNothing);
+    }, platform: TargetPlatform.android);
+
+    testWidgets('en iOS el aviso legal habla del ID de Apple', (tester) async {
+      await pumpPaywall(tester, _ready(selected: r'$rc_monthly'));
+
+      expect(find.textContaining('Apple ID'), findsOneWidget);
+      expect(find.textContaining('Google Play'), findsNothing);
     });
 
     testWidgets('los enlaces legales abren las páginas estables', (

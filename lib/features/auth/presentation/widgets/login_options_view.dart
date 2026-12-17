@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:newsreader/core/config/app_config.dart';
 import 'package:newsreader/features/auth/presentation/cubit/email_login_availability_cubit.dart';
 import 'package:newsreader/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
@@ -44,12 +45,16 @@ class LoginOptionsView extends StatelessWidget {
           icon: const Icon(Icons.g_mobiledata),
           label: Text(l10n.loginContinueWithGoogle),
         ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: isLoading ? null : cubit.signInWithApple,
-          icon: const Icon(Icons.apple),
-          label: Text(l10n.loginContinueWithApple),
-        ),
+        // Sign in with Apple en Android exige un flujo web que el proyecto no
+        // tiene: solo se ofrece en iOS y macOS.
+        if (AppConfig.platformName != 'android') ...[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: isLoading ? null : cubit.signInWithApple,
+            icon: const Icon(Icons.apple),
+            label: Text(l10n.loginContinueWithApple),
+          ),
+        ],
         BlocBuilder<EmailLoginAvailabilityCubit, bool>(
           builder: (context, emailLoginEnabled) {
             if (!emailLoginEnabled) return const SizedBox.shrink();

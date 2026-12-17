@@ -419,6 +419,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Signed in before with Apple or Google? Use that same method to see your data.';
 
   @override
+  String get loginEmailLinkedAccountsHintAndroid =>
+      'Signed in before with Google? Use that same method to see your data.';
+
+  @override
   String get loginSendCode => 'Send code';
 
   @override
@@ -627,6 +631,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many requests right now. Try again later or sign in with Google or Apple.';
 
   @override
+  String get errorTooManyAuthRequestsAndroid =>
+      'Too many requests right now. Try again later or sign in with Google.';
+
+  @override
   String get errorInvalidEmail => 'Enter a valid email address.';
 
   @override
@@ -686,13 +694,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String paywallLegalTrialPlay(int days, String price) {
+    return 'After your $days-day free trial, the subscription renews automatically at $price per year unless you cancel at least 24 hours before the trial ends. Payment is charged to your Google Play account. You can cancel anytime in your Google Play subscription settings.';
+  }
+
+  @override
   String paywallLegalMonthly(String price) {
     return 'The subscription renews automatically at $price per month unless you cancel at least 24 hours before the end of the current period. Payment is charged to your Apple ID account.';
   }
 
   @override
+  String paywallLegalMonthlyPlay(String price) {
+    return 'The subscription renews automatically at $price per month unless you cancel before the end of the current period. Payment is charged to your Google Play account. You can cancel anytime in your Google Play subscription settings.';
+  }
+
+  @override
   String paywallLegalAnnual(String price) {
     return 'The subscription renews automatically at $price per year unless you cancel at least 24 hours before the end of the current period. Payment is charged to your Apple ID account.';
+  }
+
+  @override
+  String paywallLegalAnnualPlay(String price) {
+    return 'The subscription renews automatically at $price per year unless you cancel before the end of the current period. Payment is charged to your Google Play account. You can cancel anytime in your Google Play subscription settings.';
   }
 
   @override
@@ -720,6 +743,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountDeleteSubscriptionNotice =>
       'Deleting your account doesn\'t cancel your Apple subscription. Cancel it in your Apple ID settings so you aren\'t charged again.';
+
+  @override
+  String get accountDeleteSubscriptionNoticePlay =>
+      'Deleting your account doesn\'t cancel your Google Play subscription. Cancel it in your Google Play subscription settings so you aren\'t charged again.';
 
   @override
   String get desktopMenuSettings => 'Settings…';

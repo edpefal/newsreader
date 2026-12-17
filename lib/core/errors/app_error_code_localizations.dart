@@ -1,3 +1,4 @@
+import 'package:newsreader/core/config/app_config.dart';
 import 'package:newsreader/core/errors/app_error_code.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
 
@@ -55,7 +56,9 @@ extension AppErrorCodeL10n on AppErrorCode {
       case AppErrorCode.invalidEmailCode:
         return l10n.errorInvalidEmailCode;
       case AppErrorCode.tooManyAuthRequests:
-        return l10n.errorTooManyAuthRequests;
+        return AppConfig.isGooglePlay
+            ? l10n.errorTooManyAuthRequestsAndroid
+            : l10n.errorTooManyAuthRequests;
       case AppErrorCode.invalidEmail:
         return l10n.errorInvalidEmail;
       case AppErrorCode.subscriptionOffersUnavailable:

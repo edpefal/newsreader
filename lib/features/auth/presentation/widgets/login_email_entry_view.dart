@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:newsreader/core/config/app_config.dart';
 import 'package:newsreader/core/errors/app_error_code_localizations.dart';
 import 'package:newsreader/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:newsreader/l10n/app_localizations.dart';
@@ -82,7 +83,9 @@ class _LoginEmailEntryViewState extends State<LoginEmailEntryView> {
         ),
         const SizedBox(height: 12),
         Text(
-          l10n.loginEmailLinkedAccountsHint,
+          AppConfig.isGooglePlay
+              ? l10n.loginEmailLinkedAccountsHintAndroid
+              : l10n.loginEmailLinkedAccountsHint,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
