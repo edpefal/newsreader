@@ -50,7 +50,6 @@ Al desplegar una Edge Function (`supabase functions deploy <nombre>`), por defec
 | `delete-account` | Borra la cuenta y sus datos |
 | `revenuecat-webhook` | Avisos de suscripción de RevenueCat: ante cualquier evento consulta el estado del entitlement `pro` por la API REST y hace upsert en `entitlements` (secrets `REVENUECAT_WEBHOOK_AUTH`, `REVENUECAT_SECRET_API_KEY`) |
 | `sync-entitlement` | Con JWT: el cliente la llama tras comprar o restaurar para reflejar el entitlement en `entitlements` antes de generar un resumen |
-| `superwall-webhook` | Legado: eventos de suscripción de Superwall. Sigue desplegado hasta cumplir el criterio de retiro de `migrate-to-revenuecat` (ver más abajo) |
 
 Las migraciones se aplican con `apply_migration` (MCP de Supabase), no con `supabase db push`: las versiones del repo y de Supabase están desfasadas desde 2026-09-16 y `db push` reaplicaría migraciones viejas.
 
@@ -72,7 +71,7 @@ Antes de aplicar una migración o desplegar una Edge Function que quite o cambie
 
 Al revés también cuenta: un cambio del servidor que **rechaza** algo que un cliente viejo aún envía (por ejemplo, un índice único) se aplica **después** de publicar el cliente que sabe manejar ese rechazo.
 
-`superwall-webhook` y el campaign de Superwall siguen vivos mientras haya clientes 1.9.x/1.10.x que compren por Superwall: no se eliminan hasta que la versión con RevenueCat esté en `READY_FOR_DISTRIBUTION` y ninguna 1.9.x/1.10.x tenga actividad en PostHog en 30 días (ver `migrate-to-revenuecat`). La URL de notificaciones del servidor de Apple (una sola por app) se mueve a RevenueCat solo después de publicar. Las funciones `revenuecat-webhook`, `sync-entitlement` y `delete-account` necesitan los secrets `REVENUECAT_SECRET_API_KEY` y `REVENUECAT_WEBHOOK_AUTH` en `reevo` y en `reevo-dev` antes de desplegarse.
+Superwall se retiró en diciembre de 2026 (change `retire-superwall`): ya no existe `superwall-webhook` ni su secret. Las funciones `revenuecat-webhook`, `sync-entitlement` y `delete-account` necesitan los secrets `REVENUECAT_SECRET_API_KEY` y `REVENUECAT_WEBHOOK_AUTH` en `reevo` y en `reevo-dev` antes de desplegarse.
 
 Contexto: el 2 de octubre de 2026 se eliminó `daily_summary_free_usage` antes de que la `1.9.0` estuviera pública; el build `1.8.0+18`, que la consultaba en cada sincronización y espera el login sin manejar errores, dejó a un usuario nuevo con el Inbox cargando indefinidamente.
 

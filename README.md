@@ -12,7 +12,7 @@ Una app Flutter para centralizar tus fuentes RSS/Atom y newsletters fuera del co
 - **Resumen con IA de un artículo y menciones** — vía Edge Functions (Gemini, Google Books, iTunes), con presupuesto diario por usuario y acceso según suscripción
 - **Sincronización offline-first** — Hive es la copia local; los cambios se suben de inmediato a Supabase (best-effort) y `SyncUserData` reconcilia entre dispositivos
 - **Cuenta** — login con Google o Apple, exportar datos (JSON/OPML) y borrar cuenta
-- **Suscripción** — paywall con Superwall
+- **Suscripción** — paywall propio con RevenueCat
 - **Idiomas** — inglés, español y francés (`flutter_localizations` + `.arb`)
 - **iPad** — navegación con `NavigationRail` y master-detail de 2 paneles en anchos ≥840dp
 - **Tema** — light/dark/sistema, con acento óxido (`ReevoAccent`)
@@ -26,7 +26,7 @@ Una app Flutter para centralizar tus fuentes RSS/Atom y newsletters fuera del co
 | Base de datos local | `hive_ce` |
 | Backend | Supabase (auth, Postgres, Edge Functions en Deno) |
 | Auth | `supabase_flutter`, `google_sign_in`, `sign_in_with_apple` |
-| Suscripciones | `superwallkit_flutter` |
+| Suscripciones | `purchases_flutter` (RevenueCat) |
 | Observabilidad | `sentry_flutter`, `posthog_flutter` |
 | IA | Gemini (Edge Functions `summarize-article` y `generate-daily-summaries`) |
 | Renderizado HTML | `flutter_widget_from_html`, `webview_flutter` |
@@ -55,7 +55,7 @@ lib/
 supabase/
 ├── functions/       # sync-feeds, generate-daily-summaries, summarize-article,
 │                    # enrich-mentions, create-feed, feed, inbound-email,
-│                    # delete-account, superwall-webhook
+│                    # delete-account, revenuecat-webhook, sync-entitlement
 └── migrations/
 openspec/            # specs y changes (flujo de trabajo de la app)
 ```

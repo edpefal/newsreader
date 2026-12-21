@@ -4,8 +4,7 @@
 // se trata igual que `is_active = false`, no como un caso especial.
 // Copia intencional de summarize-articles/entitlement.ts: cada Edge
 // Function se despliega como unidad autocontenida, sin imports cruzados
-// entre carpetas de funciones (mismo patrón que superwall-webhook,
-// inbound-email).
+// entre carpetas de funciones (mismo patrón que inbound-email).
 export interface EntitlementRow {
   is_active: boolean;
 }
