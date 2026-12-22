@@ -7,7 +7,7 @@
 
 - [x] 2.1 Confirmar con PostHog y Sentry que ningún cliente 1.9.x/1.10.x tuvo actividad en los últimos 30 días, y acordar con el usuario ejecutar el retiro
 - [ ] 2.2 (a cargo del usuario) Archivar el campaign y los paywalls en Superwall
-- [ ] 2.3 (hecho en `reevo-dev` el 2026-12-21; falta `reevo`) Eliminar `superwall-webhook` de `reevo-dev` y, con confirmación del usuario, de `reevo`; borrar `SUPERWALL_WEBHOOK_SECRET` en ambos
+- [x] 2.3 (hecho en `reevo-dev` y `reevo` el 2026-12-21) Eliminar `superwall-webhook` de `reevo-dev` y, con confirmación del usuario, de `reevo`; borrar `SUPERWALL_WEBHOOK_SECRET` en ambos
 - [x] 2.4 Borrar `supabase/functions/superwall-webhook/` y su bloque `[functions.superwall-webhook]` de `supabase/config.toml`, y revisar el comentario de `supabase/functions/summarize-article/entitlement.ts`
 - [x] 2.5 Actualizar `CLAUDE.md` (fila de la tabla de Edge Functions y párrafo de orden de despliegue) y `README.md` (paywall, dependencias y árbol de funciones)
 - [x] 2.6 Correr `(cd supabase/functions/<nombre> && deno test --allow-env)` en las funciones restantes, `flutter analyze` y `flutter test`, y `openspec validate retire-superwall --strict`
