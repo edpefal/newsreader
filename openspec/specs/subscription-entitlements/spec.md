@@ -126,13 +126,3 @@ El sistema SHALL recibir los avisos de un único proyecto de RevenueCat en los d
 - **WHEN** un usuario de `reevo-dev` completa una compra de sandbox con una build de desarrollo
 - **THEN** `entitlements` de `reevo-dev` se actualiza y `entitlements` de `reevo` no recibe ninguna fila para ese usuario
 
-### Requirement: Compatibilidad temporal con el webhook de Superwall
-El sistema SHALL mantener desplegado `superwall-webhook`, sin cambios de comportamiento, hasta que se cumpla el criterio de retiro documentado: la versión del cliente con RevenueCat está en `READY_FOR_DISTRIBUTION` en la App Store y ninguna versión del cliente con Superwall (1.9.x, 1.10.x) registra actividad en los últimos 30 días. El sistema NO SHALL eliminar `superwall-webhook` ni su secret antes de cumplirse ese criterio.
-
-#### Scenario: Webhook de Superwall sigue disponible tras publicar el cliente nuevo
-- **WHEN** se publica la versión del cliente con RevenueCat y todavía hay versiones anteriores con actividad reciente
-- **THEN** `superwall-webhook` permanece desplegado y sigue procesando eventos como antes
-
-#### Scenario: Retiro del webhook de Superwall
-- **WHEN** se cumple el criterio de retiro
-- **THEN** se elimina `superwall-webhook`, su configuración y su secret en un PR posterior e independiente
